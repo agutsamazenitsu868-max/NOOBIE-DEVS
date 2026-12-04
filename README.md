@@ -6,149 +6,422 @@
 <title>NOOBIE DEVS</title>
 
 <style>
+:root{
+ --bg:#0b0c10;
+ --surface:#12141c;
+ --surface-2:#181b26;
+ --surface-hover:#1f2332;
+ --border:#252938;
+ --border-strong:#32374b;
+ --text:#f1f3f8;
+ --muted:#8f96ab;
+ --subtle:#676e85;
+ --accent:#7c5cff;
+ --accent-hover:#6a48f5;
+ --accent-soft:rgba(124,92,255,0.14);
+ --danger:#ef4444;
+ --danger-soft:rgba(239,68,68,0.12)
+}
 *{box-sizing:border-box}
 body{
- margin:0;background:#09090f;color:#eee;
- font-family:Arial,sans-serif
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+ line-height:1.5;
+ -webkit-font-smoothing:antialiased
 }
 button,input,textarea,select{font:inherit}
 button{
- cursor:pointer;border:0;border-radius:9px;
- padding:11px 16px;background:#8b5cf6;color:white
+ cursor:pointer;
+ border:1px solid transparent;
+ border-radius:8px;
+ padding:9px 14px;
+ background:var(--accent);
+ color:#fff;
+ font-size:14px;
+ font-weight:500;
+ transition:background-color 0.15s ease,border-color 0.15s ease,opacity 0.15s ease
 }
-button:hover{background:#7544df}
+button:hover:not(:disabled){background:var(--accent-hover)}
+button:disabled{opacity:0.5;cursor:not-allowed}
 input,textarea,select{
- width:100%;padding:12px;margin:7px 0;
- background:#171722;border:1px solid #343044;
- border-radius:9px;color:white
+ width:100%;
+ padding:10px 12px;
+ margin:6px 0 10px 0;
+ background:var(--surface-2);
+ border:1px solid var(--border);
+ border-radius:8px;
+ color:var(--text);
+ font-size:14px;
+ outline:none;
+ transition:border-color 0.15s ease
 }
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+h1{font-size:22px;font-weight:600;letter-spacing:-0.02em;margin:0 0 4px 0}
+h2{font-size:16px;font-weight:600;letter-spacing:-0.01em;margin:0 0 8px 0}
+h3{font-size:15px;font-weight:600;margin:0}
+p{margin:6px 0}
+.muted{color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+
 header{
- padding:18px 5%;border-bottom:1px solid #252333;
- display:flex;justify-content:space-between;align-items:center
+ height:56px;
+ padding:0 24px;
+ border-bottom:1px solid var(--border);
+ background:var(--surface);
+ display:flex;
+ justify-content:space-between;
+ align-items:center
 }
-.logo{font-size:22px;font-weight:bold;color:#a78bfa}
-#auth{max-width:420px;margin:9vh auto;padding:25px}
-#auth button{width:100%;margin-top:10px}
+.logo{
+ font-size:15px;
+ font-weight:700;
+ letter-spacing:0.06em;
+ color:var(--text)
+}
+.headerTag{
+ font-size:12px;
+ color:var(--muted);
+ letter-spacing:0.04em;
+ text-transform:uppercase
+}
+
+#auth{
+ max-width:400px;
+ margin:8vh auto;
+ padding:24px
+}
+#auth button{width:100%;margin-top:8px;padding:10px 14px}
+
 #app{display:none}
-.layout{display:flex;min-height:90vh}
+.layout{display:flex;min-height:calc(100vh - 56px)}
 nav{
- width:210px;padding:20px;
- border-right:1px solid #252333
+ width:216px;
+ flex-shrink:0;
+ padding:16px 12px;
+ border-right:1px solid var(--border);
+ background:var(--surface);
+ display:flex;
+ flex-direction:column;
+ gap:4px
 }
 nav button{
- width:100%;margin:5px 0;text-align:left;
- background:#171722
+ width:100%;
+ text-align:left;
+ background:transparent;
+ color:var(--muted);
+ padding:9px 12px;
+ border-radius:8px;
+ font-size:14px;
+ font-weight:500
 }
-nav button.active{background:#7544df}
-main{padding:28px;width:100%;max-width:1000px}
+nav button:hover{
+ background:var(--surface-2);
+ color:var(--text)
+}
+nav button.active{
+ background:var(--accent-soft);
+ color:#c4b5fd;
+ border:1px solid rgba(124,92,255,0.28)
+}
+.navSpacer{flex:1}
+
+main{
+ flex:1;
+ padding:24px 28px;
+ max-width:980px;
+ width:100%
+}
+.pageHeader{margin-bottom:18px}
+
 .panel{
- background:#12121c;border:1px solid #292638;
- padding:20px;border-radius:14px;margin:15px 0
+ background:var(--surface);
+ border:1px solid var(--border);
+ padding:18px 20px;
+ border-radius:10px;
+ margin:14px 0
 }
 .card{
- background:#1b1928;padding:15px;
- border-radius:12px;margin:10px 0;
- display:flex;align-items:center;gap:14px
+ background:var(--surface-2);
+ border:1px solid var(--border);
+ padding:14px 16px;
+ border-radius:10px;
+ margin:10px 0;
+ display:flex;
+ align-items:center;
+ gap:14px
 }
 .avatar{
- width:65px;height:65px;border-radius:50%;
- background:#30234b;display:flex;
- align-items:center;justify-content:center;
- font-size:35px;flex-shrink:0
+ width:48px;
+ height:48px;
+ border-radius:50%;
+ background:var(--surface-hover);
+ border:1px solid var(--border-strong);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:22px;
+ flex-shrink:0
 }
 .avatarChoice{
- font-size:28px;padding:12px;
- background:#211b32;border:2px solid transparent;
- margin:4px
+ font-size:20px;
+ width:44px;
+ height:44px;
+ padding:0;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ background:var(--surface-2);
+ border:1px solid var(--border);
+ margin:3px
 }
-.avatarChoice.selected{border-color:#a78bfa}
-.status{color:#b9a7e9;font-size:13px}
-.muted{color:#aaa}
-.small{font-size:13px;color:#aaa}
+.avatarChoice.selected{
+ border-color:var(--accent);
+ background:var(--accent-soft)
+}
+.emojiChoice{
+ font-size:18px;
+ width:40px;
+ height:40px;
+ padding:0;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ background:var(--surface-2);
+ border:1px solid var(--border);
+ margin:3px
+}
+.status{color:var(--muted);font-size:13px;margin-top:3px}
+.profileTop{display:flex;align-items:center;gap:14px}
 
-/* TEAM CHAT POLISH */
+/* TEAM CHAT */
 #messages{
- height:340px;overflow:auto;background:#09090f;
- padding:12px;border-radius:10px
+ height:360px;
+ overflow-y:auto;
+ background:var(--bg);
+ border:1px solid var(--border);
+ padding:10px 14px;
+ border-radius:8px
 }
 .message{
- padding:10px;border-bottom:1px solid #282536;
+ padding:10px 0;
+ border-bottom:1px solid var(--border);
  overflow-wrap:anywhere
 }
+.message:last-child{border-bottom:0}
 .msgHeader{
- display:flex;justify-content:space-between;align-items:center;gap:8px;
- margin-bottom:4px
+ display:flex;
+ justify-content:space-between;
+ align-items:baseline;
+ gap:10px
 }
-.msgTime{font-size:11px;color:#8e8aa3}
-.msgBody{margin:4px 0 8px 0;line-height:1.4}
-.msgActions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.msgAuthor{font-size:13px;font-weight:600;color:var(--text)}
+.msgTime{font-size:11px;color:var(--subtle);white-space:nowrap}
+.msgBody{
+ margin:5px 0 8px 0;
+ font-size:14px;
+ color:#e2e6f0;
+ line-height:1.45
+}
+.msgActions{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:6px
+}
 .reactBtn{
- padding:4px 8px;font-size:12px;border-radius:999px;
- background:#1b1928;border:1px solid #343044;color:#ddd
+ padding:3px 8px;
+ font-size:12px;
+ border-radius:6px;
+ background:var(--surface-2);
+ border:1px solid var(--border);
+ color:var(--muted)
 }
-.reactBtn:hover{background:#28243b}
-.reactBtn.reacted{background:#35265c;border-color:#a78bfa;color:#fff}
+.reactBtn:hover{
+ background:var(--surface-hover);
+ color:var(--text)
+}
+.reactBtn.reacted{
+ background:var(--accent-soft);
+ border-color:rgba(124,92,255,0.45);
+ color:#dcd2ff
+}
 .delMsgBtn{
- padding:4px 8px;font-size:11px;border-radius:6px;
- background:#2c1824;color:#f87171;margin-left:auto
+ padding:3px 8px;
+ font-size:11px;
+ border-radius:6px;
+ background:transparent;
+ border:1px solid transparent;
+ color:var(--subtle);
+ margin-left:auto
 }
-.delMsgBtn:hover{background:#451f33}
+.delMsgBtn:hover{
+ background:var(--danger-soft);
+ border-color:rgba(239,68,68,0.3);
+ color:#fca5a5
+}
 #typingIndicator{
- min-height:20px;font-size:12px;color:#a78bfa;
- margin:6px 2px 2px 2px;font-style:italic
+ min-height:20px;
+ font-size:12px;
+ color:var(--muted);
+ margin:6px 2px 2px 2px
 }
 
-/* GAME SHOWCASE UPGRADES */
+/* GAMES */
 .gameCard{
- background:#1b1928;padding:16px;border-radius:12px;
- margin:12px 0;border:1px solid #2d2940;
- display:flex;justify-content:space-between;align-items:flex-start;gap:14px
+ background:var(--surface-2);
+ border:1px solid var(--border);
+ padding:16px;
+ border-radius:10px;
+ margin:10px 0;
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-start;
+ gap:16px
 }
 .gameInfo{flex:1;min-width:0}
-.gameTitleRow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
-.gameTitleRow h3{margin:0}
+.gameTitleRow{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:8px;
+ margin-bottom:6px
+}
 .genreBadge{
- font-size:12px;padding:3px 9px;border-radius:999px;
- background:#30234b;color:#c4b5fd;border:1px solid #4c3878
+ font-size:11px;
+ font-weight:500;
+ padding:2px 8px;
+ border-radius:6px;
+ background:var(--surface);
+ color:var(--muted);
+ border:1px solid var(--border-strong)
 }
-.gameMeta{font-size:12px;color:#999;margin:6px 0}
-.gameLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gameMeta{font-size:12px;color:var(--subtle);margin-top:8px}
+.gameLinks{margin-top:10px}
 .playLink{
- display:inline-block;text-decoration:none;
- padding:7px 12px;border-radius:8px;font-size:13px;
- background:#8b5cf6;color:white;font-weight:bold
+ display:inline-block;
+ text-decoration:none;
+ padding:6px 12px;
+ border-radius:7px;
+ font-size:13px;
+ font-weight:500;
+ background:var(--accent);
+ color:#fff
 }
-.playLink:hover{background:#7544df}
+.playLink:hover{background:var(--accent-hover)}
 .upvoteBtn{
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- min-width:64px;padding:10px 12px;border-radius:10px;
- background:#12121c;border:1px solid #343044;color:#ddd;flex-shrink:0
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:2px;
+ min-width:58px;
+ padding:8px 10px;
+ border-radius:8px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ color:var(--muted);
+ flex-shrink:0
 }
-.upvoteBtn:hover{background:#242038}
-.upvoteBtn.liked{background:#35265c;border-color:#a78bfa;color:#fff}
+.upvoteBtn:hover{
+ background:var(--surface-hover);
+ color:var(--text)
+}
+.upvoteBtn.liked{
+ background:var(--accent-soft);
+ border-color:rgba(124,92,255,0.45);
+ color:#dcd2ff
+}
 
-.row{display:flex;gap:8px}
-.row input{flex:1}
+.row{display:flex;gap:8px;align-items:center}
+.row input{flex:1;margin:0}
+
+/* NOOBIE AI */
 .aiLayout{display:grid;grid-template-columns:220px 1fr;gap:14px}
-.aiSidebar{background:#12121c;border:1px solid #292638;border-radius:12px;padding:12px}
-.aiChatList button{display:block;width:100%;text-align:left;margin:6px 0;background:#211b32;overflow:hidden;text-overflow:ellipsis}
-.aiChatList button.selected{background:#7544df}
-#aiMessages{height:430px;overflow:auto;background:#09090f;padding:14px;border-radius:10px}
-.aiBubble{padding:11px 13px;border-radius:12px;margin:9px 0;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}
-.aiUser{background:#30234b;margin-left:auto}
-.aiAssistant{background:#1b1928;margin-right:auto}
-@media(max-width:650px){.aiLayout{grid-template-columns:1fr}#aiMessages{height:350px}}
-.emojiChoice{font-size:24px;margin:4px;background:#211b32}
-.profileTop{display:flex;align-items:center;gap:15px}
-@media(max-width:650px){
+.aiSidebar{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:12px
+}
+.aiSidebar h3{
+ font-size:12px;
+ text-transform:uppercase;
+ letter-spacing:0.04em;
+ color:var(--muted);
+ margin:14px 0 8px 2px
+}
+.aiChatList button{
+ display:block;
+ width:100%;
+ text-align:left;
+ margin:5px 0;
+ padding:8px 10px;
+ font-size:13px;
+ background:var(--surface-2);
+ color:var(--muted);
+ border:1px solid transparent;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap
+}
+.aiChatList button:hover{
+ background:var(--surface-hover);
+ color:var(--text)
+}
+.aiChatList button.selected{
+ background:var(--accent-soft);
+ border-color:rgba(124,92,255,0.35);
+ color:#dcd2ff
+}
+#aiMessages{
+ height:420px;
+ overflow-y:auto;
+ background:var(--bg);
+ border:1px solid var(--border);
+ padding:14px;
+ border-radius:8px
+}
+.aiBubble{
+ padding:10px 13px;
+ border-radius:10px;
+ margin:8px 0;
+ max-width:88%;
+ font-size:14px;
+ line-height:1.45;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere
+}
+.aiUser{
+ background:var(--accent-soft);
+ border:1px solid rgba(124,92,255,0.3);
+ color:var(--text);
+ margin-left:auto
+}
+.aiAssistant{
+ background:var(--surface-2);
+ border:1px solid var(--border);
+ color:#e2e6f0;
+ margin-right:auto
+}
+
+@media(max-width:700px){
+ .aiLayout{grid-template-columns:1fr}
+ #aiMessages{height:340px}
  .layout{display:block}
  nav{
-  width:100%;display:flex;overflow:auto;
-  border-right:0;border-bottom:1px solid #252333;padding:10px
+  width:100%;
+  flex-direction:row;
+  overflow-x:auto;
+  border-right:0;
+  border-bottom:1px solid var(--border);
+  padding:8px 10px
  }
- nav button{min-width:100px;text-align:center}
- main{padding:15px}
- header{padding:15px}
+ nav button{width:auto;white-space:nowrap}
+ .navSpacer{display:none}
+ main{padding:18px 14px}
+ header{padding:0 16px}
  .gameCard{flex-direction:column}
 }
 </style>
@@ -158,28 +431,27 @@ main{padding:28px;width:100%;max-width:1000px}
 
 <header>
  <div class="logo">NOOBIE DEVS</div>
- <div class="small">ONE TEAM. INFINITE BUILDS.</div>
+ <div class="headerTag">Developer Workspace</div>
 </header>
 
 <section id="auth" class="panel">
- <h1 id="authTitle">Welcome Back</h1>
- <p class="muted">Your developer community.</p>
+ <h1 id="authTitle">Sign In</h1>
+ <p class="small">Access the NOOBIE DEVS workspace.</p>
 
  <input id="email" type="email" placeholder="Email address">
  <input id="password" type="password" placeholder="Password">
-
  <input id="registerName" placeholder="Display name" style="display:none">
 
  <button id="authButton" onclick="authenticate()">Log In</button>
 
- <p class="small">
-  <span id="switchText">New here?</span>
-  <a href="#" onclick="toggleMode();return false" style="color:#a78bfa">
-   Switch mode
+ <p class="small" style="margin-top:14px">
+  <span id="switchText">Need an account?</span>
+  <a href="#" onclick="toggleMode();return false" style="color:#a78bfa;text-decoration:none;margin-left:4px">
+   Create account
   </a>
  </p>
 
- <p id="authError" class="small"></p>
+ <p id="authError" class="small" style="color:#fca5a5"></p>
 </section>
 
 <div id="app">
@@ -187,71 +459,73 @@ main{padding:28px;width:100%;max-width:1000px}
 <div class="layout">
 
 <nav>
- <button class="active" onclick="showPage('home',this)">🏠 Home</button>
- <button onclick="showPage('profile',this)">👤 My Profile</button>
- <button onclick="showPage('chat',this)">💬 Team Chat</button>
- <button onclick="showPage('members',this)">👥 Members</button>
- <button onclick="showPage('games',this)">🎮 Games</button>
- <button onclick="showPage('noobieai',this);loadAIChats()">🤖 NOOBIE AI</button>
- <button onclick="logout()">↪ Log Out</button>
+ <button class="active" onclick="showPage('home',this)">Home</button>
+ <button onclick="showPage('profile',this)">Profile</button>
+ <button onclick="showPage('chat',this)">Team Chat</button>
+ <button onclick="showPage('members',this)">Members</button>
+ <button onclick="showPage('games',this)">Games</button>
+ <button onclick="showPage('noobieai',this);loadAIChats()">NOOBIE AI</button>
+ <div class="navSpacer"></div>
+ <button onclick="logout()">Log Out</button>
 </nav>
 
 <main>
 
 <section id="home" class="page">
- <h1>Welcome to NOOBIE DEVS!</h1>
- <p class="muted">ONE TEAM. INFINITE BUILDS.</p>
+ <div class="pageHeader">
+  <h1>NOOBIE DEVS</h1>
+  <p class="muted">Team hub for builds, notes, and collaboration.</p>
+ </div>
 
  <div class="panel">
-  <h2>Your Developer Hub 🚀</h2>
-  <p>Build games, share ideas and work together.</p>
-  <p class="muted">Your team workspace starts here.</p>
+  <h2>Workspace Overview</h2>
+  <p class="muted">Coordinate in Team Chat, share playable builds under Games, and draft ideas with NOOBIE AI.</p>
  </div>
 </section>
 
 <section id="profile" class="page" style="display:none">
-
- <h1>My Profile 👤</h1>
+ <div class="pageHeader">
+  <h1>Profile</h1>
+  <p class="muted">Manage your display name, avatar, and status.</p>
+ </div>
 
  <div class="panel">
   <div class="profileTop">
    <div class="avatar" id="myAvatar">👨‍💻</div>
    <div>
-    <h2 id="myName">Loading...</h2>
-    <p class="muted" id="myEmail"></p>
+    <h2 id="myName" style="margin:0">Loading...</h2>
+    <p class="small" id="myEmail" style="margin:2px 0 0 0"></p>
    </div>
   </div>
  </div>
 
  <div class="panel">
-  <h2>Change Display Name</h2>
-  <input id="newName" placeholder="New display name">
+  <h2>Display Name</h2>
+  <input id="newName" placeholder="Enter display name">
   <button onclick="saveName()">Save Name</button>
  </div>
 
  <div class="panel">
-  <h2>Choose Profile Picture</h2>
-  <p class="muted">Select your avatar.</p>
+  <h2>Avatar</h2>
   <div id="avatarChoices"></div>
-  <button onclick="saveAvatar()">Save Avatar</button>
+  <button style="margin-top:10px" onclick="saveAvatar()">Save Avatar</button>
  </div>
 
  <div class="panel">
-  <h2>My Status 🟢</h2>
-  <input id="newStatus" maxlength="60" placeholder="What are you doing?">
-
-  <h3>Choose Status Emoji</h3>
+  <h2>Status</h2>
+  <input id="newStatus" maxlength="60" placeholder="Current focus or availability">
   <div id="statusChoices"></div>
-
-  <button onclick="saveStatus()">Save Status</button>
+  <button style="margin-top:10px" onclick="saveStatus()">Save Status</button>
  </div>
 
  <p id="profileMessage" class="small"></p>
-
 </section>
 
 <section id="chat" class="page" style="display:none">
- <h1>Team Chat 💬</h1>
+ <div class="pageHeader">
+  <h1>Team Chat</h1>
+  <p class="muted">Live channel for team updates and discussion.</p>
+ </div>
 
  <div class="panel">
   <div id="messages">Loading messages...</div>
@@ -267,28 +541,34 @@ main{padding:28px;width:100%;max-width:1000px}
 </section>
 
 <section id="members" class="page" style="display:none">
- <h1>Team Members 👥</h1>
+ <div class="pageHeader">
+  <h1>Members</h1>
+  <p class="muted">Active team accounts and statuses.</p>
+ </div>
  <div class="panel" id="memberList">Loading members...</div>
 </section>
 
 <section id="games" class="page" style="display:none">
- <h1>Our Games 🎮</h1>
+ <div class="pageHeader">
+  <h1>Games</h1>
+  <p class="muted">Submit projects, add links, and upvote builds.</p>
+ </div>
 
  <div class="panel">
-  <h2>Add a Game</h2>
-  <input id="gameName" maxlength="60" placeholder="Game name">
+  <h2>Publish Build</h2>
+  <input id="gameName" maxlength="60" placeholder="Project title">
   <select id="gameGenre">
-   <option value="Action">⚔️ Action</option>
-   <option value="Adventure">🗺️ Adventure</option>
-   <option value="Obby / Platformer">🏃 Obby / Platformer</option>
-   <option value="RPG">🧙 RPG</option>
-   <option value="Simulator">⚡ Simulator</option>
-   <option value="Horror">👻 Horror</option>
-   <option value="Puzzle">🧩 Puzzle</option>
-   <option value="Other">🎲 Other</option>
+   <option value="Action">Action</option>
+   <option value="Adventure">Adventure</option>
+   <option value="Obby / Platformer">Obby / Platformer</option>
+   <option value="RPG">RPG</option>
+   <option value="Simulator">Simulator</option>
+   <option value="Horror">Horror</option>
+   <option value="Puzzle">Puzzle</option>
+   <option value="Other">Other</option>
   </select>
-  <input id="gameLink" type="url" placeholder="Game link (Roblox, itch.io, GitHub, etc. — optional)">
-  <input id="gameDescription" maxlength="300" placeholder="Game description">
+  <input id="gameLink" type="url" placeholder="Project URL (Roblox, itch.io, GitHub — optional)">
+  <input id="gameDescription" maxlength="300" placeholder="Short description">
   <button onclick="addGame()">Add Game</button>
  </div>
 
@@ -296,21 +576,24 @@ main{padding:28px;width:100%;max-width:1000px}
 </section>
 
 <section id="noobieai" class="page" style="display:none">
- <h1>NOOBIE AI 🤖</h1>
- <p class="muted">Your private AI conversations.</p>
+ <div class="pageHeader">
+  <h1>NOOBIE AI</h1>
+  <p class="muted">Private assistant threads saved to your account.</p>
+ </div>
+
  <div class="aiLayout">
   <aside class="aiSidebar">
-   <button style="width:100%" onclick="newAIChat()">＋ New Chat</button>
-   <h3>Your chats</h3>
+   <button style="width:100%" onclick="newAIChat()">New Chat</button>
+   <h3>Threads</h3>
    <div id="aiChatList" class="aiChatList">Loading chats...</div>
   </aside>
   <div class="panel" style="margin:0">
-   <div id="aiMessages"><p class="muted">Start a new chat or choose an existing conversation.</p></div>
+   <div id="aiMessages"><p class="muted">Start a new chat or select a thread.</p></div>
    <div class="row" style="margin-top:10px">
-    <input id="aiInput" placeholder="Ask NOOBIE AI anything..." onkeydown="if(event.key==='Enter')sendAIMessage()">
+    <input id="aiInput" placeholder="Ask NOOBIE AI..." onkeydown="if(event.key==='Enter')sendAIMessage()">
     <button id="aiSendButton" onclick="sendAIMessage()">Send</button>
    </div>
-   <p id="aiNotice" class="small">Your conversations are stored under your account.</p>
+   <p id="aiNotice" class="small" style="margin-top:8px">Conversations are stored under your account.</p>
   </div>
  </div>
 </section>
@@ -382,16 +665,16 @@ window.toggleMode=()=>{
  registerMode=!registerMode;
 
  document.getElementById("authTitle").textContent=
- registerMode?"Create Account":"Welcome Back";
+ registerMode?"Create Account":"Sign In";
 
  document.getElementById("authButton").textContent=
- registerMode?"Register":"Log In";
+ registerMode?"Create Account":"Log In";
 
  document.getElementById("registerName").style.display=
  registerMode?"block":"none";
 
  document.getElementById("switchText").textContent=
- registerMode?"Already registered?":"New here?";
+ registerMode?"Already have an account?":"Need an account?";
 };
 
 
@@ -472,6 +755,7 @@ function loadAvatarChoices(){
 
  avatars.forEach(avatar=>{
   const button=document.createElement("button");
+  button.type="button";
   button.className="avatarChoice";
   button.textContent=avatar;
 
@@ -496,6 +780,7 @@ function loadEmojiChoices(){
 
  emojis.forEach(emoji=>{
   const button=document.createElement("button");
+  button.type="button";
   button.className="emojiChoice";
   button.textContent=emoji;
 
@@ -524,7 +809,7 @@ window.saveName=async()=>{
   });
 
   document.getElementById("newName").value="";
-  document.getElementById("profileMessage").textContent="Name updated!";
+  document.getElementById("profileMessage").textContent="Display name updated.";
  }catch(e){
   alert(e.message);
  }
@@ -539,8 +824,7 @@ window.saveAvatar=async()=>{
    avatar:selectedAvatar
   });
 
-  document.getElementById("profileMessage").textContent=
-  "Profile picture updated!";
+  document.getElementById("profileMessage").textContent="Avatar updated.";
  }catch(e){
   alert(e.message);
  }
@@ -558,8 +842,7 @@ window.saveStatus=async()=>{
    statusEmoji:selectedEmoji
   });
 
-  document.getElementById("profileMessage").textContent=
-  "Status updated!";
+  document.getElementById("profileMessage").textContent="Status updated.";
  }catch(e){
   alert(e.message);
  }
@@ -629,7 +912,7 @@ function listenToMembers(){
 }
 
 
-// CHAT (Timestamps, Typing Indicator, Reactions, Delete Own Messages)
+// CHAT
 
 function formatTimestamp(ts){
  if(!ts||typeof ts!=="number")return "";
@@ -726,7 +1009,8 @@ function listenToMessages(){
    const header=document.createElement("div");
    header.className="msgHeader";
 
-   const name=document.createElement("strong");
+   const name=document.createElement("span");
+   name.className="msgAuthor";
    name.textContent=message.name||"Member";
 
    const time=document.createElement("span");
@@ -749,6 +1033,7 @@ function listenToMessages(){
     const iReacted=Boolean(currentUser && usersMap[currentUser.uid]);
 
     const btn=document.createElement("button");
+    btn.type="button";
     btn.className="reactBtn"+(iReacted?" reacted":"");
     btn.textContent=count>0?`${emoji} ${count}`:emoji;
     btn.title="React with "+emoji;
@@ -758,8 +1043,9 @@ function listenToMessages(){
 
    if(currentUser && message.uid===currentUser.uid){
     const delBtn=document.createElement("button");
+    delBtn.type="button";
     delBtn.className="delMsgBtn";
-    delBtn.textContent="🗑 Delete";
+    delBtn.textContent="Delete";
     delBtn.onclick=()=>deleteChatMessage(id);
     actions.appendChild(delBtn);
    }
@@ -769,7 +1055,7 @@ function listenToMessages(){
   });
 
   if(!entries.length){
-   box.innerHTML="<p class='muted'>No messages yet. Say hello!</p>";
+   box.innerHTML="<p class='muted'>No messages yet.</p>";
   }else if(wasNearBottom){
    box.scrollTop=box.scrollHeight;
   }
@@ -807,7 +1093,8 @@ window.sendMessage=async()=>{
 };
 
 
-// NOOBIE AI - conversations are stored per signed-in user
+// NOOBIE AI
+
 function aiRoot(){return ref(db,"aiConversations/"+currentUser.uid);}
 
 window.loadAIChats=async()=>{
@@ -822,6 +1109,7 @@ window.loadAIChats=async()=>{
   if(!chats.length){list.textContent="No conversations yet.";return;}
   chats.forEach(([id,item])=>{
    const b=document.createElement("button");
+   b.type="button";
    b.textContent=item.title||"New chat";
    b.className=id===currentAIChatId?"selected":"";
    b.onclick=()=>openAIChat(id);
@@ -836,7 +1124,7 @@ window.newAIChat=async()=>{
   const chatRef=push(ref(db,"aiConversations/"+currentUser.uid));
   await set(chatRef,{title:"New chat",createdAt:Date.now(),updatedAt:Date.now(),messages:{}});
   currentAIChatId=chatRef.key;
-  document.getElementById("aiMessages").innerHTML="<p class='muted'>New conversation started. Ask your first question!</p>";
+  document.getElementById("aiMessages").innerHTML="<p class='muted'>New conversation started.</p>";
   document.getElementById("aiNotice").textContent="New private conversation.";
   await loadAIChats();
  }catch(e){alert("Could not create chat: "+e.message);}
@@ -851,7 +1139,7 @@ window.openAIChat=async(id)=>{
   const snap=await get(ref(db,"aiConversations/"+currentUser.uid+"/"+id+"/messages"));
   const messages=snap.val()||{};
   Object.values(messages).forEach(m=>addAIBubble(m.role,m.text));
-  if(!Object.keys(messages).length)box.innerHTML="<p class='muted'>Ask your first question!</p>";
+  if(!Object.keys(messages).length)box.innerHTML="<p class='muted'>Send a message to begin.</p>";
   await loadAIChats();
   box.scrollTop=box.scrollHeight;
  }catch(e){box.textContent="Could not open conversation: "+e.message;}
@@ -904,12 +1192,12 @@ window.sendAIMessage=async()=>{
   await loadAIChats();
  }catch(e){
   addAIBubble("assistant","Connection error: "+e.message);
-  document.getElementById("aiNotice").textContent="Message could not be completed. Check your connection and database rules.";
+  document.getElementById("aiNotice").textContent="Message could not be completed.";
  }finally{button.disabled=false;}
 };
 
 
-// GAMES (Genre Tags, Safe Links, Upvote / Like Button)
+// GAMES
 
 function isSafeHttpUrl(raw){
  if(!raw)return false;
@@ -959,7 +1247,7 @@ function listenToGames(){
    titleRow.className="gameTitleRow";
 
    const title=document.createElement("h3");
-   title.textContent="🎮 "+game.name;
+   title.textContent=game.name;
    titleRow.appendChild(title);
 
    if(game.genre){
@@ -970,13 +1258,14 @@ function listenToGames(){
    }
 
    const description=document.createElement("p");
+   description.className="muted";
    description.textContent=game.description||"";
 
    const meta=document.createElement("div");
    meta.className="gameMeta";
    meta.textContent="By "+(game.creatorName||"Team Member");
 
-   info.append(titleRow,description,meta);
+   info.append(titleRow,description);
 
    if(game.link && isSafeHttpUrl(game.link)){
     const linksRow=document.createElement("div");
@@ -987,20 +1276,23 @@ function listenToGames(){
     a.href=game.link;
     a.target="_blank";
     a.rel="noopener noreferrer";
-    a.textContent="🔗 Play / View Project";
+    a.textContent="Open Project";
 
     linksRow.appendChild(a);
     info.appendChild(linksRow);
    }
+
+   info.appendChild(meta);
 
    const upvotesMap=game.upvotes||{};
    const voteCount=Object.keys(upvotesMap).length;
    const hasLiked=Boolean(currentUser && upvotesMap[currentUser.uid]);
 
    const upvoteBtn=document.createElement("button");
+   upvoteBtn.type="button";
    upvoteBtn.className="upvoteBtn"+(hasLiked?" liked":"");
-   upvoteBtn.innerHTML=`<span>▲</span><strong>${voteCount}</strong><span class="small">Like</span>`;
-   upvoteBtn.title=hasLiked?"Remove like":"Like this game";
+   upvoteBtn.innerHTML=`<span>▲</span><strong>${voteCount}</strong><span class="small">Vote</span>`;
+   upvoteBtn.title=hasLiked?"Remove vote":"Upvote build";
    upvoteBtn.onclick=()=>toggleGameUpvote(id);
 
    card.append(info,upvoteBtn);
@@ -1008,7 +1300,7 @@ function listenToGames(){
   });
 
   if(!entries.length){
-   box.textContent="No games added yet.";
+   box.innerHTML="<p class='muted'>No games published yet.</p>";
   }
  });
 }
@@ -1023,7 +1315,7 @@ window.addGame=async()=>{
  const description=document.getElementById("gameDescription").value.trim();
 
  if(!name){
-  alert("Enter a game name.");
+  alert("Enter a project title.");
   return;
  }
 
@@ -1033,7 +1325,7 @@ window.addGame=async()=>{
    ?rawLink
    :"https://"+rawLink;
   if(!isSafeHttpUrl(normalized)){
-   alert("Enter a valid website link (for example, https://www.roblox.com/...).");
+   alert("Enter a valid URL starting with http:// or https://.");
    return;
   }
   link=normalized;
