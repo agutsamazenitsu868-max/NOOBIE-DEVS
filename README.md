@@ -137,6 +137,7 @@ main{padding:28px;width:100%;max-width:1000px}
  <button onclick="showPage('chat',this)">💬 Team Chat</button>
  <button onclick="showPage('members',this)">👥 Members</button>
  <button onclick="showPage('games',this)">🎮 Games</button>
+ <button onclick="showPage('noobieai',this);loadAIChats()">🤖 NOOBIE AI</button>
  <button onclick="logout()">↪ Log Out</button>
 </nav>
 
