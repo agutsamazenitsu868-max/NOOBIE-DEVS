@@ -11,13 +11,13 @@ body{
  margin:0;background:#09090f;color:#eee;
  font-family:Arial,sans-serif
 }
-button,input,textarea{font:inherit}
+button,input,textarea,select{font:inherit}
 button{
  cursor:pointer;border:0;border-radius:9px;
  padding:11px 16px;background:#8b5cf6;color:white
 }
 button:hover{background:#7544df}
-input,textarea{
+input,textarea,select{
  width:100%;padding:12px;margin:7px 0;
  background:#171722;border:1px solid #343044;
  border-radius:9px;color:white
@@ -65,14 +65,68 @@ main{padding:28px;width:100%;max-width:1000px}
 .status{color:#b9a7e9;font-size:13px}
 .muted{color:#aaa}
 .small{font-size:13px;color:#aaa}
+
+/* TEAM CHAT POLISH */
 #messages{
- height:300px;overflow:auto;background:#09090f;
+ height:340px;overflow:auto;background:#09090f;
  padding:12px;border-radius:10px
 }
 .message{
- padding:9px;border-bottom:1px solid #282536;
+ padding:10px;border-bottom:1px solid #282536;
  overflow-wrap:anywhere
 }
+.msgHeader{
+ display:flex;justify-content:space-between;align-items:center;gap:8px;
+ margin-bottom:4px
+}
+.msgTime{font-size:11px;color:#8e8aa3}
+.msgBody{margin:4px 0 8px 0;line-height:1.4}
+.msgActions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.reactBtn{
+ padding:4px 8px;font-size:12px;border-radius:999px;
+ background:#1b1928;border:1px solid #343044;color:#ddd
+}
+.reactBtn:hover{background:#28243b}
+.reactBtn.reacted{background:#35265c;border-color:#a78bfa;color:#fff}
+.delMsgBtn{
+ padding:4px 8px;font-size:11px;border-radius:6px;
+ background:#2c1824;color:#f87171;margin-left:auto
+}
+.delMsgBtn:hover{background:#451f33}
+#typingIndicator{
+ min-height:20px;font-size:12px;color:#a78bfa;
+ margin:6px 2px 2px 2px;font-style:italic
+}
+
+/* GAME SHOWCASE UPGRADES */
+.gameCard{
+ background:#1b1928;padding:16px;border-radius:12px;
+ margin:12px 0;border:1px solid #2d2940;
+ display:flex;justify-content:space-between;align-items:flex-start;gap:14px
+}
+.gameInfo{flex:1;min-width:0}
+.gameTitleRow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.gameTitleRow h3{margin:0}
+.genreBadge{
+ font-size:12px;padding:3px 9px;border-radius:999px;
+ background:#30234b;color:#c4b5fd;border:1px solid #4c3878
+}
+.gameMeta{font-size:12px;color:#999;margin:6px 0}
+.gameLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.playLink{
+ display:inline-block;text-decoration:none;
+ padding:7px 12px;border-radius:8px;font-size:13px;
+ background:#8b5cf6;color:white;font-weight:bold
+}
+.playLink:hover{background:#7544df}
+.upvoteBtn{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ min-width:64px;padding:10px 12px;border-radius:10px;
+ background:#12121c;border:1px solid #343044;color:#ddd;flex-shrink:0
+}
+.upvoteBtn:hover{background:#242038}
+.upvoteBtn.liked{background:#35265c;border-color:#a78bfa;color:#fff}
+
 .row{display:flex;gap:8px}
 .row input{flex:1}
 .aiLayout{display:grid;grid-template-columns:220px 1fr;gap:14px}
@@ -95,6 +149,7 @@ main{padding:28px;width:100%;max-width:1000px}
  nav button{min-width:100px;text-align:center}
  main{padding:15px}
  header{padding:15px}
+ .gameCard{flex-direction:column}
 }
 </style>
 </head>
@@ -200,9 +255,11 @@ main{padding:28px;width:100%;max-width:1000px}
 
  <div class="panel">
   <div id="messages">Loading messages...</div>
+  <div id="typingIndicator"></div>
 
   <div class="row">
    <input id="chatInput" placeholder="Write a message..."
+    oninput="handleChatTyping()"
     onkeydown="if(event.key==='Enter')sendMessage()">
    <button onclick="sendMessage()">Send</button>
   </div>
@@ -218,8 +275,20 @@ main{padding:28px;width:100%;max-width:1000px}
  <h1>Our Games 🎮</h1>
 
  <div class="panel">
-  <input id="gameName" placeholder="Game name">
-  <input id="gameDescription" placeholder="Game description">
+  <h2>Add a Game</h2>
+  <input id="gameName" maxlength="60" placeholder="Game name">
+  <select id="gameGenre">
+   <option value="Action">⚔️ Action</option>
+   <option value="Adventure">🗺️ Adventure</option>
+   <option value="Obby / Platformer">🏃 Obby / Platformer</option>
+   <option value="RPG">🧙 RPG</option>
+   <option value="Simulator">⚡ Simulator</option>
+   <option value="Horror">👻 Horror</option>
+   <option value="Puzzle">🧩 Puzzle</option>
+   <option value="Other">🎲 Other</option>
+  </select>
+  <input id="gameLink" type="url" placeholder="Game link (Roblox, itch.io, GitHub, etc. — optional)">
+  <input id="gameDescription" maxlength="300" placeholder="Game description">
   <button onclick="addGame()">Add Game</button>
  </div>
 
@@ -241,7 +310,7 @@ main{padding:28px;width:100%;max-width:1000px}
     <input id="aiInput" placeholder="Ask NOOBIE AI anything..." onkeydown="if(event.key==='Enter')sendAIMessage()">
     <button id="aiSendButton" onclick="sendAIMessage()">Send</button>
    </div>
-   <p id="aiNotice" class="small">Your conversations are stored under your account. AI answers are not connected yet.</p>
+   <p id="aiNotice" class="small">Your conversations are stored under your account.</p>
   </div>
  </div>
 </section>
@@ -263,8 +332,8 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 import {
- getDatabase,ref,push,set,update,onValue,get,
- serverTimestamp
+ getDatabase,ref,push,set,update,remove,onValue,get,
+ serverTimestamp,onDisconnect
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
 
@@ -289,7 +358,7 @@ let registerMode=false;
 let selectedAvatar="👨‍💻";
 let selectedEmoji="🟢";
 let currentAIChatId=null;
-let aiChatListener=null;
+let typingTimeout=null;
 const AI_WORKER_URL="https://noobie-ai.agutsamazenitsu868.workers.dev";
 
 const avatars=[
@@ -303,6 +372,8 @@ const emojis=[
  "🎮","🚀","🔥","💤",
  "🎧","⚡","👑","🤖"
 ];
+
+const chatReactionChoices=["👍","🔥","😂","❤️","🚀"];
 
 
 // AUTHENTICATION
@@ -368,7 +439,12 @@ window.authenticate=async()=>{
 };
 
 
-window.logout=()=>signOut(auth);
+window.logout=async()=>{
+ if(currentUser){
+  await remove(ref(db,"typing/"+currentUser.uid)).catch(()=>{});
+ }
+ signOut(auth);
+};
 
 
 // NAVIGATION
@@ -553,30 +629,150 @@ function listenToMembers(){
 }
 
 
-// CHAT
+// CHAT (Timestamps, Typing Indicator, Reactions, Delete Own Messages)
+
+function formatTimestamp(ts){
+ if(!ts||typeof ts!=="number")return "";
+ const date=new Date(ts);
+ const now=new Date();
+ const sameDay=date.toDateString()===now.toDateString();
+ const timeStr=date.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+ if(sameDay)return timeStr;
+ return date.toLocaleDateString([],{month:"short",day:"numeric"})+" · "+timeStr;
+}
+
+window.handleChatTyping=()=>{
+ if(!currentUser)return;
+ const input=document.getElementById("chatInput");
+ const myTypingRef=ref(db,"typing/"+currentUser.uid);
+
+ if(!input.value.trim()){
+  remove(myTypingRef).catch(()=>{});
+  return;
+ }
+
+ set(myTypingRef,{
+  name:myProfile.name||"Member",
+  updatedAt:Date.now()
+ }).catch(()=>{});
+
+ onDisconnect(myTypingRef).remove().catch(()=>{});
+
+ clearTimeout(typingTimeout);
+ typingTimeout=setTimeout(()=>{
+  remove(myTypingRef).catch(()=>{});
+ },3000);
+};
+
+function listenToTyping(){
+ onValue(ref(db,"typing"),snapshot=>{
+  const box=document.getElementById("typingIndicator");
+  const data=snapshot.val()||{};
+  const now=Date.now();
+  const activeTypers=Object.entries(data)
+   .filter(([uid,info])=>uid!==currentUser?.uid && info && (now-(info.updatedAt||0))<6000)
+   .map(([,info])=>info.name||"Someone");
+
+  if(!activeTypers.length){
+   box.textContent="";
+  }else if(activeTypers.length===1){
+   box.textContent=activeTypers[0]+" is typing...";
+  }else if(activeTypers.length===2){
+   box.textContent=activeTypers[0]+" and "+activeTypers[1]+" are typing...";
+  }else{
+   box.textContent=activeTypers.length+" people are typing...";
+  }
+ });
+}
+
+window.toggleReaction=async(messageId,emoji)=>{
+ if(!currentUser)return;
+ const reactRef=ref(db,"messages/"+messageId+"/reactions/"+emoji+"/"+currentUser.uid);
+ try{
+  const snap=await get(reactRef);
+  if(snap.exists()){
+   await remove(reactRef);
+  }else{
+   await set(reactRef,true);
+  }
+ }catch(e){
+  alert(e.message);
+ }
+};
+
+window.deleteChatMessage=async(messageId)=>{
+ if(!currentUser)return;
+ if(!confirm("Delete this message?"))return;
+ try{
+  await remove(ref(db,"messages/"+messageId));
+ }catch(e){
+  alert(e.message);
+ }
+};
 
 function listenToMessages(){
  onValue(ref(db,"messages"),snapshot=>{
   const box=document.getElementById("messages");
+  const wasNearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80;
   box.innerHTML="";
 
   const messages=snapshot.val()||{};
+  const entries=Object.entries(messages).slice(-100);
 
-  Object.values(messages).slice(-100).forEach(message=>{
+  entries.forEach(([id,message])=>{
    const div=document.createElement("div");
    div.className="message";
 
+   const header=document.createElement("div");
+   header.className="msgHeader";
+
    const name=document.createElement("strong");
-   name.textContent=(message.name||"Member")+": ";
+   name.textContent=message.name||"Member";
 
-   const text=document.createElement("span");
-   text.textContent=message.text||"";
+   const time=document.createElement("span");
+   time.className="msgTime";
+   time.textContent=formatTimestamp(message.createdAt);
 
-   div.append(name,text);
+   header.append(name,time);
+
+   const body=document.createElement("div");
+   body.className="msgBody";
+   body.textContent=message.text||"";
+
+   const actions=document.createElement("div");
+   actions.className="msgActions";
+
+   const reactions=message.reactions||{};
+   chatReactionChoices.forEach(emoji=>{
+    const usersMap=reactions[emoji]||{};
+    const count=Object.keys(usersMap).length;
+    const iReacted=Boolean(currentUser && usersMap[currentUser.uid]);
+
+    const btn=document.createElement("button");
+    btn.className="reactBtn"+(iReacted?" reacted":"");
+    btn.textContent=count>0?`${emoji} ${count}`:emoji;
+    btn.title="React with "+emoji;
+    btn.onclick=()=>toggleReaction(id,emoji);
+    actions.appendChild(btn);
+   });
+
+   if(currentUser && message.uid===currentUser.uid){
+    const delBtn=document.createElement("button");
+    delBtn.className="delMsgBtn";
+    delBtn.textContent="🗑 Delete";
+    delBtn.onclick=()=>deleteChatMessage(id);
+    actions.appendChild(delBtn);
+   }
+
+   div.append(header,body,actions);
    box.appendChild(div);
   });
 
-  box.scrollTop=box.scrollHeight;
+  if(!entries.length){
+   box.innerHTML="<p class='muted'>No messages yet. Say hello!</p>";
+  }else if(wasNearBottom){
+   box.scrollTop=box.scrollHeight;
+  }
  });
 }
 
@@ -603,6 +799,8 @@ window.sendMessage=async()=>{
   });
 
   input.value="";
+  clearTimeout(typingTimeout);
+  await remove(ref(db,"typing/"+currentUser.uid)).catch(()=>{});
  }catch(e){
   alert(e.message);
  }
@@ -680,18 +878,29 @@ window.sendAIMessage=async()=>{
  input.value="";button.disabled=true;
  const base="aiConversations/"+currentUser.uid+"/"+currentAIChatId;
  try{
+  const prevSnap=await get(ref(db,base+"/messages"));
+  const prevMsgs=Object.values(prevSnap.val()||{});
+  const history=prevMsgs.slice(-8).map(m=>({
+   role:m.role==="user"?"user":"assistant",
+   content:m.text||""
+  }));
+
   await set(push(ref(db,base+"/messages")),{role:"user",text,createdAt:Date.now()});
   const title=text.length>32?text.slice(0,32)+"…":text;
   const chatSnap=await get(ref(db,base+"/title"));
   if(!chatSnap.exists()||chatSnap.val()==="New chat")await set(ref(db,base+"/title"),title);
   await set(ref(db,base+"/updatedAt"),Date.now());
   addAIBubble("user",text);
-  const response=await fetch(AI_WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,conversationId:currentAIChatId})});
+  const response=await fetch(AI_WORKER_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:text,history,conversationId:currentAIChatId})
+  });
   const result=await response.json();
   const reply=result.reply||result.error||"The AI service did not return a response.";
   await set(push(ref(db,base+"/messages")),{role:"assistant",text:reply,createdAt:Date.now()});
   addAIBubble("assistant",reply);
-  document.getElementById("aiNotice").textContent="Saved to your account. The current Worker response is a connection test, not a real AI answer yet.";
+  document.getElementById("aiNotice").textContent="Saved to your account · Powered by NOOBIE AI.";
   await loadAIChats();
  }catch(e){
   addAIBubble("assistant","Connection error: "+e.message);
@@ -699,7 +908,33 @@ window.sendAIMessage=async()=>{
  }finally{button.disabled=false;}
 };
 
-// GAMES
+
+// GAMES (Genre Tags, Safe Links, Upvote / Like Button)
+
+function isSafeHttpUrl(raw){
+ if(!raw)return false;
+ try{
+  const parsed=new URL(raw);
+  return parsed.protocol==="https:"||parsed.protocol==="http:";
+ }catch{
+  return false;
+ }
+}
+
+window.toggleGameUpvote=async(gameId)=>{
+ if(!currentUser)return;
+ const voteRef=ref(db,"games/"+gameId+"/upvotes/"+currentUser.uid);
+ try{
+  const snap=await get(voteRef);
+  if(snap.exists()){
+   await remove(voteRef);
+  }else{
+   await set(voteRef,true);
+  }
+ }catch(e){
+  alert(e.message);
+ }
+};
 
 function listenToGames(){
  onValue(ref(db,"games"),snapshot=>{
@@ -707,25 +942,72 @@ function listenToGames(){
   box.innerHTML="";
 
   const games=snapshot.val()||{};
+  const entries=Object.entries(games).sort((a,b)=>{
+   const votesA=Object.keys(a[1]?.upvotes||{}).length;
+   const votesB=Object.keys(b[1]?.upvotes||{}).length;
+   return votesB-votesA;
+  });
 
-  Object.values(games).forEach(game=>{
+  entries.forEach(([id,game])=>{
    const card=document.createElement("div");
-   card.className="card";
+   card.className="gameCard";
 
-   const details=document.createElement("div");
+   const info=document.createElement("div");
+   info.className="gameInfo";
+
+   const titleRow=document.createElement("div");
+   titleRow.className="gameTitleRow";
 
    const title=document.createElement("h3");
    title.textContent="🎮 "+game.name;
+   titleRow.appendChild(title);
+
+   if(game.genre){
+    const badge=document.createElement("span");
+    badge.className="genreBadge";
+    badge.textContent=game.genre;
+    titleRow.appendChild(badge);
+   }
 
    const description=document.createElement("p");
    description.textContent=game.description||"";
 
-   details.append(title,description);
-   card.appendChild(details);
+   const meta=document.createElement("div");
+   meta.className="gameMeta";
+   meta.textContent="By "+(game.creatorName||"Team Member");
+
+   info.append(titleRow,description,meta);
+
+   if(game.link && isSafeHttpUrl(game.link)){
+    const linksRow=document.createElement("div");
+    linksRow.className="gameLinks";
+
+    const a=document.createElement("a");
+    a.className="playLink";
+    a.href=game.link;
+    a.target="_blank";
+    a.rel="noopener noreferrer";
+    a.textContent="🔗 Play / View Project";
+
+    linksRow.appendChild(a);
+    info.appendChild(linksRow);
+   }
+
+   const upvotesMap=game.upvotes||{};
+   const voteCount=Object.keys(upvotesMap).length;
+   const hasLiked=Boolean(currentUser && upvotesMap[currentUser.uid]);
+
+   const upvoteBtn=document.createElement("button");
+   upvoteBtn.className="upvoteBtn"+(hasLiked?" liked":"");
+   upvoteBtn.innerHTML=`<span>▲</span><strong>${voteCount}</strong><span class="small">Like</span>`;
+   upvoteBtn.title=hasLiked?"Remove like":"Like this game";
+   upvoteBtn.onclick=()=>toggleGameUpvote(id);
+
+   card.append(info,upvoteBtn);
    box.appendChild(card);
   });
 
-  if(!box.children.length){
+  if(!entries.length){
    box.textContent="No games added yet.";
   }
  });
@@ -736,6 +1018,8 @@ window.addGame=async()=>{
  if(!currentUser)return;
 
  const name=document.getElementById("gameName").value.trim();
+ const genre=document.getElementById("gameGenre").value;
+ const rawLink=document.getElementById("gameLink").value.trim();
  const description=document.getElementById("gameDescription").value.trim();
 
  if(!name){
@@ -743,15 +1027,31 @@ window.addGame=async()=>{
   return;
  }
 
+ let link="";
+ if(rawLink){
+  const normalized=rawLink.startsWith("http://")||rawLink.startsWith("https://")
+   ?rawLink
+   :"https://"+rawLink;
+  if(!isSafeHttpUrl(normalized)){
+   alert("Enter a valid website link (for example, https://www.roblox.com/...).");
+   return;
+  }
+  link=normalized;
+ }
+
  try{
   await push(ref(db,"games"),{
    name:name,
+   genre:genre,
+   link:link,
    description:description,
+   creatorName:myProfile.name||"Member",
    createdBy:currentUser.uid,
    createdAt:serverTimestamp()
   });
 
   document.getElementById("gameName").value="";
+  document.getElementById("gameLink").value="";
   document.getElementById("gameDescription").value="";
 
  }catch(e){
@@ -797,6 +1097,7 @@ onAuthStateChanged(auth,async user=>{
 
   listenToMembers();
   listenToMessages();
+  listenToTyping();
   listenToGames();
 
  }catch(e){
