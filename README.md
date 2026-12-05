@@ -1091,13 +1091,30 @@ window.toggleReaction=async(messageId,emoji)=>{
 
 window.deleteChatMessage=async(messageId)=>{
  if(!currentUser)return;
- if(!confirm("Delete this message?"))return;
  try{
-  await remove(ref(db,"messages/"+messageId));
+  const messageRef=ref(db,"messages/"+messageId);
+  const snap=await get(messageRef);
+  if(!snap.exists())return;
+  if(snap.val().uid!==currentUser.uid){
+   alert("You can only delete messages you sent.");
+   return;
+  }
+  if(!confirm("Delete your message?"))return;
+  await remove(messageRef);
  }catch(e){
   alert(e.message);
  }
 };
+
+function enableDelayedDelete(messageElement,deleteButton){
+ let timer=null;
+ messageElement.addEventListener("click",(event)=>{
+  if(event.target.closest("button"))return;
+  deleteButton.classList.remove("delVisible");
+  clearTimeout(timer);
+  timer=setTimeout(()=>deleteButton.classList.add("delVisible"),5000);
+ });
+}
 
 function listenToMessages(){
  onValue(ref(db,"messages"),snapshot=>{
@@ -1148,12 +1165,14 @@ function listenToMessages(){
    });
 
    if(currentUser && message.uid===currentUser.uid){
+    div.classList.add("ownMessage");
     const delBtn=document.createElement("button");
     delBtn.type="button";
     delBtn.className="delMsgBtn";
-    delBtn.textContent="Delete";
-    delBtn.onclick=()=>deleteChatMessage(id);
+    delBtn.textContent="Delete message";
+    delBtn.onclick=(event)=>{event.stopPropagation();deleteChatMessage(id);};
     actions.appendChild(delBtn);
+    enableDelayedDelete(div,delBtn);
    }
 
    div.append(header,body,actions);
@@ -1244,20 +1263,49 @@ window.openAIChat=async(id)=>{
  try{
   const snap=await get(ref(db,"aiConversations/"+currentUser.uid+"/"+id+"/messages"));
   const messages=snap.val()||{};
-  Object.values(messages).forEach(m=>addAIBubble(m.role,m.text));
+  Object.entries(messages).forEach(([messageId,m])=>addAIBubble(m.role,m.text,messageId));
   if(!Object.keys(messages).length)box.innerHTML="<p class='muted'>Send a message to begin.</p>";
   await loadAIChats();
  }catch(e){box.textContent="Could not open conversation: "+e.message;}
 };
 
-function addAIBubble(role,text){
+function addAIBubble(role,text,messageId=null){
  const box=document.getElementById("aiMessages");
  const empty=box.querySelector(".muted");if(empty)empty.remove();
  const bubble=document.createElement("div");
  bubble.className="aiBubble "+(role==="user"?"aiUser":"aiAssistant");
- bubble.textContent=(role==="user"?"You: ":"NOOBIE AI: ")+text;
+ const messageText=document.createElement("div");
+ messageText.textContent=(role==="user"?"You: ":"NOOBIE AI: ")+text;
+ bubble.appendChild(messageText);
+
+ // Only the member's own prompts can be deleted; AI replies cannot.
+ if(role==="user" && messageId){
+  const delBtn=document.createElement("button");
+  delBtn.type="button";
+  delBtn.className="delMsgBtn";
+  delBtn.textContent="Delete message";
+  delBtn.onclick=(event)=>{event.stopPropagation();deleteAIMessage(messageId);};
+  bubble.appendChild(delBtn);
+  enableDelayedDelete(bubble,delBtn);
+ }
  box.appendChild(bubble);
 }
+
+window.deleteAIMessage=async(messageId)=>{
+ if(!currentUser || !currentAIChatId)return;
+ try{
+  const messageRef=ref(db,"aiConversations/"+currentUser.uid+"/"+currentAIChatId+"/messages/"+messageId);
+  const snap=await get(messageRef);
+  if(!snap.exists())return;
+  if(snap.val().role!=="user"){
+   alert("You can only delete messages you sent.");
+   return;
+  }
+  if(!confirm("Delete your AI message?"))return;
+  await remove(messageRef);
+  await openAIChat(currentAIChatId);
+ }catch(e){alert("Could not delete message: "+e.message);}
+};
 
 window.sendAIMessage=async()=>{
  if(!currentUser)return;
@@ -1278,12 +1326,13 @@ window.sendAIMessage=async()=>{
    content:m.text||""
   }));
 
-  await set(push(ref(db,base+"/messages")),{role:"user",text,createdAt:Date.now()});
+  const userMessageRef=push(ref(db,base+"/messages"));
+  await set(userMessageRef,{role:"user",text,createdAt:Date.now()});
   const title=text.length>32?text.slice(0,32)+"…":text;
   const chatSnap=await get(ref(db,base+"/title"));
   if(!chatSnap.exists()||chatSnap.val()==="New chat")await set(ref(db,base+"/title"),title);
   await set(ref(db,base+"/updatedAt"),Date.now());
-  addAIBubble("user",text);
+  addAIBubble("user",text,userMessageRef.key);
   const response=await fetch(AI_WORKER_URL,{
    method:"POST",
    headers:{"Content-Type":"application/json"},
