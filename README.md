@@ -436,6 +436,22 @@ main{
  margin-right:auto
 }
 
+
+.aiSectionLabel{display:flex;align-items:center;justify-content:space-between;margin:14px 0 7px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.aiChatRow{display:flex;align-items:center;gap:5px;margin:5px 0}
+.aiChatRow .aiOpenChat{flex:1;min-width:0;margin:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aiPinBtn{padding:6px 8px;font-size:12px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
+.aiPinBtn.isPinned{color:#f5d77b;border-color:#806a35;background:rgba(245,215,123,.08)}
+.aiUtilityBtn{width:100%;margin-top:8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+.aiAllProjects{display:none;margin-top:8px;padding:10px;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.aiAllProjects.open{display:block}
+#aiMessages{max-height:58vh;overflow-y:auto;scroll-behavior:smooth;padding:8px 8px 18px;border:1px solid var(--border);border-radius:10px;background:rgba(0,0,0,.12)}
+.youtubeGate,.youtubeWorkspace{max-width:760px;margin:0 auto}
+.ideaForm{margin:16px 0}
+.ideaCard{padding:14px 16px;margin:10px 0;background:var(--surface);border:1px solid var(--border);border-radius:10px}
+.ideaCard h3{margin-bottom:5px}
+.ideaMeta{font-size:12px;color:var(--muted);margin-top:8px}
+
 @media(max-width:740px){
  .aiLayout{
   grid-template-columns:1fr;
@@ -558,6 +574,11 @@ main{
    <circle cx="12" cy="12" r="1.3" fill="#ffffff" stroke="none" />
   </svg>
   <span>NOOBIE AI</span>
+ </button>
+
+ <button onclick="showPage('youtube',this);resetYoutubeGate()">
+  <svg class="navIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4" stroke="#ffffff"/><path d="m10 9 5 3-5 3z" fill="#8b6eff" stroke="#8b6eff"/></svg>
+  <span>YouTube</span>
  </button>
 
  <div class="navSpacer"></div>
@@ -687,9 +708,13 @@ main{
 
  <div class="aiLayout">
   <aside class="aiSidebar">
-   <button style="width:100%" onclick="newAIChat()">New Chat</button>
-   <h3>Threads</h3>
+   <button style="width:100%" onclick="newAIChat()">＋ New Chat</button>
+   <div class="aiSectionLabel"><span>📌 Pinned</span></div>
+   <div id="aiPinnedList" class="aiChatList"><span class="small">No pinned chats</span></div>
+   <div class="aiSectionLabel"><span>Recent chats</span></div>
    <div id="aiChatList" class="aiChatList">Loading chats...</div>
+   <button id="allProjectsBtn" class="aiUtilityBtn" style="display:none" onclick="toggleAllAIProjects()">All Projects</button>
+   <div id="aiAllProjects" class="aiAllProjects"><div class="small" style="margin-bottom:8px">All your conversations</div><div id="aiAllProjectsList" class="aiChatList"></div></div>
   </aside>
   <div class="aiMain">
    <div id="aiMessages"><p class="muted">Start a new chat or select a thread.</p></div>
@@ -701,6 +726,24 @@ main{
     <p id="aiNotice" class="small" style="margin-top:8px">Conversations are stored under your account.</p>
    </div>
   </div>
+ </div>
+</section>
+
+<section id="youtube" class="page" style="display:none">
+ <div class="pageHeader"><h1>YouTube</h1><p class="muted">Organise video ideas and plan your next uploads.</p></div>
+ <div id="youtubeGate" class="panel youtubeGate">
+  <h2>Private YouTube workspace</h2><p class="muted">Enter the team pass to continue.</p>
+  <input id="youtubePassInput" type="password" placeholder="Enter workspace pass" autocomplete="off" onkeydown="if(event.key==='Enter')unlockYoutube()">
+  <button onclick="unlockYoutube()">Unlock workspace</button><p id="youtubeGateError" class="small" style="color:#fca5a5"></p>
+ </div>
+ <div id="youtubeWorkspace" class="youtubeWorkspace" style="display:none">
+  <div class="row" style="justify-content:space-between;flex-wrap:wrap"><div><h2>Video organiser</h2><p class="muted">Collect ideas, titles and descriptions in one place.</p></div><button onclick="showIdeaForm()">＋ Create New Idea</button></div>
+  <div id="ideaForm" class="panel ideaForm" style="display:none">
+   <h2>New video idea</h2><input id="ideaTitle" maxlength="100" placeholder="Video name / title">
+   <textarea id="ideaDescription" rows="4" maxlength="1500" placeholder="Describe your video idea, scenes, notes or plans..."></textarea>
+   <div class="row"><button onclick="saveVideoIdea()">Save Idea</button><button style="background:var(--surface-2);color:var(--text);border:1px solid var(--border)" onclick="hideIdeaForm()">Cancel</button></div>
+  </div>
+  <h2 style="margin-top:22px">Your video ideas</h2><div id="videoIdeasList"><p class="muted">Loading ideas...</p></div>
  </div>
 </section>
 
@@ -747,6 +790,8 @@ let registerMode=false;
 let selectedAvatar="👨‍💻";
 let selectedEmoji="🟢";
 let currentAIChatId=null;
+let allAIChatsCache=[];
+let youtubeUnlocked=false;
 let typingTimeout=null;
 const AI_WORKER_URL="https://noobie-ai.agutsamazenitsu868.workers.dev";
 
@@ -1224,24 +1269,35 @@ function aiRoot(){return ref(db,"aiConversations/"+currentUser.uid);}
 
 window.loadAIChats=async()=>{
  if(!currentUser)return;
- const list=document.getElementById("aiChatList");
+ const list=document.getElementById("aiChatList"),pinnedList=document.getElementById("aiPinnedList"),allList=document.getElementById("aiAllProjectsList");
  list.textContent="Loading chats...";
  try{
-  const snap=await get(aiRoot());
-  const data=snap.val()||{};
-  list.innerHTML="";
-  const chats=Object.entries(data).filter(([id,item])=>item && item.title).sort((a,b)=>(b[1].updatedAt||0)-(a[1].updatedAt||0));
-  if(!chats.length){list.textContent="No conversations yet.";return;}
-  chats.forEach(([id,item])=>{
-   const b=document.createElement("button");
-   b.type="button";
-   b.textContent=item.title||"New chat";
-   b.className=id===currentAIChatId?"selected":"";
-   b.onclick=()=>openAIChat(id);
-   list.appendChild(b);
-  });
+  const snap=await get(aiRoot());const data=snap.val()||{};
+  allAIChatsCache=Object.entries(data).filter(([id,item])=>item&&item.title).sort((a,b)=>(b[1].updatedAt||0)-(a[1].updatedAt||0));
+  list.innerHTML="";pinnedList.innerHTML="";allList.innerHTML="";
+  const pinned=allAIChatsCache.filter(([id,item])=>item.pinned===true);
+  if(!pinned.length)pinnedList.innerHTML='<span class="small">No pinned chats yet</span>';
+  pinned.forEach(([id,item])=>renderAIChatRow(pinnedList,id,item,true));
+  allAIChatsCache.slice(0,3).forEach(([id,item])=>renderAIChatRow(list,id,item,false));
+  allAIChatsCache.forEach(([id,item])=>renderAIChatRow(allList,id,item,item.pinned===true));
+  document.getElementById("allProjectsBtn").style.display=allAIChatsCache.length>3?"block":"none";
+  if(!allAIChatsCache.length){list.textContent="No conversations yet.";allList.textContent="No projects yet.";}
  }catch(e){list.textContent="Could not load chats: "+e.message;}
 };
+
+function renderAIChatRow(container,id,item,pinState){
+ const row=document.createElement("div");row.className="aiChatRow";
+ const open=document.createElement("button");open.type="button";open.className="aiOpenChat";open.textContent=item.title||"New chat";open.classList.toggle("selected",id===currentAIChatId);open.onclick=()=>openAIChat(id);
+ const pin=document.createElement("button");pin.type="button";pin.className="aiPinBtn"+(item.pinned?" isPinned":"");pin.textContent=item.pinned?"📌":"＋ Pin";pin.title=item.pinned?"Unpin chat":"Pin for quick access";pin.onclick=()=>toggleAIChatPin(id,!!item.pinned);
+ row.append(open,pin);container.appendChild(row);
+}
+
+window.toggleAIChatPin=async(id,isPinned)=>{
+ if(!currentUser)return;
+ try{await set(ref(db,"aiConversations/"+currentUser.uid+"/"+id+"/pinned"),!isPinned);await loadAIChats();}
+ catch(e){alert("Could not update pin: "+e.message);}
+};
+window.toggleAllAIProjects=()=>document.getElementById("aiAllProjects").classList.toggle("open");
 
 window.newAIChat=async()=>{
  if(!currentUser)return;
@@ -1265,6 +1321,7 @@ window.openAIChat=async(id)=>{
   const messages=snap.val()||{};
   Object.entries(messages).forEach(([messageId,m])=>addAIBubble(m.role,m.text,messageId));
   if(!Object.keys(messages).length)box.innerHTML="<p class='muted'>Send a message to begin.</p>";
+  box.scrollTop=box.scrollHeight;
   await loadAIChats();
  }catch(e){box.textContent="Could not open conversation: "+e.message;}
 };
@@ -1289,6 +1346,7 @@ function addAIBubble(role,text,messageId=null){
   enableDelayedDelete(bubble,delBtn);
  }
  box.appendChild(bubble);
+ requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight;});
 }
 
 window.deleteAIMessage=async(messageId)=>{
@@ -1348,6 +1406,38 @@ window.sendAIMessage=async()=>{
   addAIBubble("assistant","Connection error: "+e.message);
   document.getElementById("aiNotice").textContent="Message could not be completed.";
  }finally{button.disabled=false;}
+};
+
+
+// YOUTUBE VIDEO IDEA ORGANISER
+window.resetYoutubeGate=()=>{
+ document.getElementById("youtubeGate").style.display=youtubeUnlocked?"none":"block";
+ document.getElementById("youtubeWorkspace").style.display=youtubeUnlocked?"block":"none";
+ if(youtubeUnlocked)loadVideoIdeas();
+};
+window.unlockYoutube=()=>{
+ const pass=document.getElementById("youtubePassInput").value;
+ if(pass==="NDOG1"){
+  youtubeUnlocked=true;document.getElementById("youtubeGateError").textContent="";document.getElementById("youtubeGate").style.display="none";document.getElementById("youtubeWorkspace").style.display="block";document.getElementById("youtubePassInput").value="";loadVideoIdeas();
+ }else{document.getElementById("youtubeGateError").textContent="Incorrect pass. Try again.";}
+};
+window.showIdeaForm=()=>{document.getElementById("ideaForm").style.display="block";document.getElementById("ideaTitle").focus();};
+window.hideIdeaForm=()=>{document.getElementById("ideaForm").style.display="none";};
+function videoIdeasRef(){return ref(db,"youtubeIdeas/"+currentUser.uid);}
+window.saveVideoIdea=async()=>{
+ if(!currentUser)return;
+ const title=document.getElementById("ideaTitle").value.trim(),description=document.getElementById("ideaDescription").value.trim();
+ if(!title||!description){alert("Add a video name and description first.");return;}
+ try{const item=push(videoIdeasRef());await set(item,{title,description,createdAt:Date.now(),updatedAt:Date.now()});document.getElementById("ideaTitle").value="";document.getElementById("ideaDescription").value="";hideIdeaForm();await loadVideoIdeas();}
+ catch(e){alert("Could not save idea: "+e.message);}
+};
+window.loadVideoIdeas=async()=>{
+ if(!currentUser||!youtubeUnlocked)return;
+ const box=document.getElementById("videoIdeasList");box.textContent="Loading ideas...";
+ try{const snap=await get(videoIdeasRef()),data=snap.val()||{},items=Object.entries(data).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));box.innerHTML="";
+  if(!items.length){box.innerHTML='<p class="muted">No ideas yet. Create your first video idea!</p>';return;}
+  items.forEach(([id,item])=>{const card=document.createElement("article");card.className="ideaCard";const h=document.createElement("h3");h.textContent=item.title||"Untitled idea";const d=document.createElement("p");d.textContent=item.description||"";const meta=document.createElement("div");meta.className="ideaMeta";meta.textContent="Created "+new Date(item.createdAt||Date.now()).toLocaleString();const del=document.createElement("button");del.textContent="Delete idea";del.style.cssText="margin-top:10px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border)";del.onclick=async()=>{if(confirm("Delete this video idea?")){await remove(ref(db,"youtubeIdeas/"+currentUser.uid+"/"+id));loadVideoIdeas();}};card.append(h,d,meta,del);box.appendChild(card);});
+ }catch(e){box.textContent="Could not load ideas: "+e.message;}
 };
 
 
