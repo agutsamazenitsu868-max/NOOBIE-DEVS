@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NOOBIE DEVS</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312141c'/%3E%3Cpath d='M12 10.5L7.5 16L12 21.5' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M20 10.5L24.5 16L20 21.5' stroke='%238b6eff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23ffffff'/%3E%3C/svg%3E">
 
 <style>
 :root{
@@ -16,9 +17,9 @@
  --text:#f1f3f8;
  --muted:#8f96ab;
  --subtle:#676e85;
- --accent:#7c5cff;
- --accent-hover:#6a48f5;
- --accent-soft:rgba(124,92,255,0.14);
+ --accent:#8b6eff;
+ --accent-hover:#7656f5;
+ --accent-soft:rgba(139,110,255,0.14);
  --danger:#ef4444;
  --danger-soft:rgba(239,68,68,0.12)
 }
@@ -74,6 +75,16 @@ header{
  justify-content:space-between;
  align-items:center
 }
+.brandLockup{
+ display:inline-flex;
+ align-items:center;
+ gap:10px
+}
+.brandIcon{
+ width:28px;
+ height:28px;
+ flex-shrink:0
+}
 .logo{
  font-size:15px;
  font-weight:700;
@@ -97,7 +108,7 @@ header{
 #app{display:none}
 .layout{display:flex;min-height:calc(100vh - 56px)}
 nav{
- width:216px;
+ width:220px;
  flex-shrink:0;
  padding:16px 12px;
  border-right:1px solid var(--border);
@@ -114,7 +125,10 @@ nav button{
  padding:9px 12px;
  border-radius:8px;
  font-size:14px;
- font-weight:500
+ font-weight:500;
+ display:flex;
+ align-items:center;
+ gap:10px
 }
 nav button:hover{
  background:var(--surface-2);
@@ -122,18 +136,27 @@ nav button:hover{
 }
 nav button.active{
  background:var(--accent-soft);
- color:#c4b5fd;
- border:1px solid rgba(124,92,255,0.28)
+ color:#dcd2ff;
+ border:1px solid rgba(139,110,255,0.3)
+}
+.navIcon{
+ width:18px;
+ height:18px;
+ flex-shrink:0
 }
 .navSpacer{flex:1}
 
 main{
  flex:1;
  padding:24px 28px;
- max-width:980px;
+ max-width:1040px;
  width:100%
 }
-.pageHeader{margin-bottom:18px}
+.pageHeader{
+ margin-bottom:18px;
+ padding-bottom:12px;
+ border-bottom:1px solid var(--border)
+}
 
 .panel{
  background:var(--surface);
@@ -195,17 +218,17 @@ main{
 .status{color:var(--muted);font-size:13px;margin-top:3px}
 .profileTop{display:flex;align-items:center;gap:14px}
 
-/* TEAM CHAT */
+/* OPEN TEAM CHAT */
+.chatStreamWrap{
+ padding:4px 0 12px 0
+}
 #messages{
- height:360px;
- overflow-y:auto;
- background:var(--bg);
- border:1px solid var(--border);
- padding:10px 14px;
- border-radius:8px
+ display:flex;
+ flex-direction:column;
+ gap:2px
 }
 .message{
- padding:10px 0;
+ padding:12px 4px;
  border-bottom:1px solid var(--border);
  overflow-wrap:anywhere
 }
@@ -222,7 +245,7 @@ main{
  margin:5px 0 8px 0;
  font-size:14px;
  color:#e2e6f0;
- line-height:1.45
+ line-height:1.5
 }
 .msgActions{
  display:flex;
@@ -244,7 +267,7 @@ main{
 }
 .reactBtn.reacted{
  background:var(--accent-soft);
- border-color:rgba(124,92,255,0.45);
+ border-color:rgba(139,110,255,0.45);
  color:#dcd2ff
 }
 .delMsgBtn{
@@ -265,7 +288,11 @@ main{
  min-height:20px;
  font-size:12px;
  color:var(--muted);
- margin:6px 2px 2px 2px
+ margin:10px 2px 8px 2px
+}
+.composerBar{
+ padding-top:10px;
+ border-top:1px solid var(--border)
 }
 
 /* GAMES */
@@ -330,20 +357,23 @@ main{
 }
 .upvoteBtn.liked{
  background:var(--accent-soft);
- border-color:rgba(124,92,255,0.45);
+ border-color:rgba(139,110,255,0.45);
  color:#dcd2ff
 }
 
 .row{display:flex;gap:8px;align-items:center}
 .row input{flex:1;margin:0}
 
-/* NOOBIE AI */
-.aiLayout{display:grid;grid-template-columns:220px 1fr;gap:14px}
+/* OPEN NOOBIE AI THREAD */
+.aiLayout{
+ display:grid;
+ grid-template-columns:210px 1fr;
+ gap:28px;
+ align-items:start
+}
 .aiSidebar{
- background:var(--surface);
- border:1px solid var(--border);
- border-radius:10px;
- padding:12px
+ padding-right:16px;
+ border-right:1px solid var(--border)
 }
 .aiSidebar h3{
  font-size:12px;
@@ -359,7 +389,7 @@ main{
  margin:5px 0;
  padding:8px 10px;
  font-size:13px;
- background:var(--surface-2);
+ background:transparent;
  color:var(--muted);
  border:1px solid transparent;
  overflow:hidden;
@@ -367,35 +397,35 @@ main{
  white-space:nowrap
 }
 .aiChatList button:hover{
- background:var(--surface-hover);
+ background:var(--surface-2);
  color:var(--text)
 }
 .aiChatList button.selected{
  background:var(--accent-soft);
- border-color:rgba(124,92,255,0.35);
+ border-color:rgba(139,110,255,0.35);
  color:#dcd2ff
 }
+.aiMain{
+ min-width:0
+}
 #aiMessages{
- height:420px;
- overflow-y:auto;
- background:var(--bg);
- border:1px solid var(--border);
- padding:14px;
- border-radius:8px
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+ padding:4px 0 18px 0
 }
 .aiBubble{
- padding:10px 13px;
+ padding:12px 16px;
  border-radius:10px;
- margin:8px 0;
- max-width:88%;
+ max-width:92%;
  font-size:14px;
- line-height:1.45;
+ line-height:1.5;
  white-space:pre-wrap;
  overflow-wrap:anywhere
 }
 .aiUser{
  background:var(--accent-soft);
- border:1px solid rgba(124,92,255,0.3);
+ border:1px solid rgba(139,110,255,0.32);
  color:var(--text);
  margin-left:auto
 }
@@ -406,9 +436,17 @@ main{
  margin-right:auto
 }
 
-@media(max-width:700px){
- .aiLayout{grid-template-columns:1fr}
- #aiMessages{height:340px}
+@media(max-width:740px){
+ .aiLayout{
+  grid-template-columns:1fr;
+  gap:18px
+ }
+ .aiSidebar{
+  padding-right:0;
+  padding-bottom:14px;
+  border-right:0;
+  border-bottom:1px solid var(--border)
+ }
  .layout{display:block}
  nav{
   width:100%;
@@ -430,7 +468,15 @@ main{
 <body>
 
 <header>
- <div class="logo">NOOBIE DEVS</div>
+ <div class="brandLockup">
+  <svg class="brandIcon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+   <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#181b26" stroke="#32374b" />
+   <path d="M12.5 10.5L8 16L12.5 21.5" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+   <path d="M19.5 10.5L24 16L19.5 21.5" stroke="#8b6eff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+   <circle cx="16" cy="16" r="2.2" fill="#ffffff" />
+  </svg>
+  <span class="logo">NOOBIE DEVS</span>
+ </div>
  <div class="headerTag">Developer Workspace</div>
 </header>
 
@@ -459,14 +505,70 @@ main{
 <div class="layout">
 
 <nav>
- <button class="active" onclick="showPage('home',this)">Home</button>
- <button onclick="showPage('profile',this)">Profile</button>
- <button onclick="showPage('chat',this)">Team Chat</button>
- <button onclick="showPage('members',this)">Members</button>
- <button onclick="showPage('games',this)">Games</button>
- <button onclick="showPage('noobieai',this);loadAIChats()">NOOBIE AI</button>
+ <button class="active" onclick="showPage('home',this)">
+  <svg class="navIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+   <path d="M3 10.5L12 3l9 7.5" stroke="#ffffff" />
+   <path d="M5.5 9.5V20h13V9.5" stroke="#ffffff" />
+   <path d="M10 20v-6h4v6" stroke="#8b6eff" />
+  </svg>
+  <span>Home</span>
+ </button>
+
+ <button onclick="showPage('profile',this)">
+  <svg class="navIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+   <circle cx="12" cy="8.5" r="3.5" stroke="#ffffff" />
+   <path d="M5 19.5c1.6-3 4.1-4.5 7-4.5s5.4 1.5 7 4.5" stroke="#ffffff" />
+   <circle cx="18.5" cy="6" r="2" stroke="#8b6eff" />
+  </svg>
+  <span>Profile</span>
+ </button>
+
+ <button onclick="showPage('chat',this)">
+  <svg class="navIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+   <path d="M4 6.5h11a2 2 0 0 1 2 2v6.5a2 2 0 0 1-2 2H8l-4 3V8.5a2 2 0 0 1 2-2Z" stroke="#ffffff" />
+   <path d="M10 4.5h9a2 2 0 0 1 2 2v6.5" stroke="#8b6eff" />
+  </svg>
+  <span>Team Chat</span>
+ </button>
+
+ <button onclick="showPage('members',this)">
+  <svg class="navIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+   <circle cx="9" cy="8.5" r="3" stroke="#ffffff" />
+   <path d="M3.5 19c1.3-2.6 3.3-4 5.5-4s4.2 1.4 5.5 4" stroke="#ffffff" />
+   <circle cx="16.5" cy="9.5" r="2.3" stroke="#8b6eff" />
+   <path d="M15.5 15.2c1.8.3 3.4 1.6 4.5 3.8" stroke="#8b6eff" />
+  </svg>
+  <span>Members</span>
+ </button>
+
+ <button onclick="showPage('games',this)">
+  <svg class="navIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+   <rect x="3" y="7" width="18" height="11" rx="4" stroke="#ffffff" />
+   <path d="M8 12.5h4M10 10.5v4" stroke="#ffffff" />
+   <circle cx="15.5" cy="11.5" r="1" fill="#8b6eff" stroke="none" />
+   <circle cx="17.5" cy="13.5" r="1" fill="#8b6eff" stroke="none" />
+  </svg>
+  <span>Games</span>
+ </button>
+
+ <button onclick="showPage('noobieai',this);loadAIChats()">
+  <svg class="navIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+   <rect x="4" y="4" width="16" height="16" rx="4" stroke="#ffffff" />
+   <path d="M8.5 15V9l7 6V9" stroke="#8b6eff" />
+   <circle cx="12" cy="12" r="1.3" fill="#ffffff" stroke="none" />
+  </svg>
+  <span>NOOBIE AI</span>
+ </button>
+
  <div class="navSpacer"></div>
- <button onclick="logout()">Log Out</button>
+
+ <button onclick="logout()">
+  <svg class="navIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+   <path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8" stroke="#ffffff" />
+   <path d="M11 12h9M17 9l3 3-3 3" stroke="#8b6eff" />
+  </svg>
+  <span>Log Out</span>
+ </button>
 </nav>
 
 <main>
@@ -527,10 +629,12 @@ main{
   <p class="muted">Live channel for team updates and discussion.</p>
  </div>
 
- <div class="panel">
+ <div class="chatStreamWrap">
   <div id="messages">Loading messages...</div>
   <div id="typingIndicator"></div>
+ </div>
 
+ <div class="composerBar">
   <div class="row">
    <input id="chatInput" placeholder="Write a message..."
     oninput="handleChatTyping()"
@@ -587,13 +691,15 @@ main{
    <h3>Threads</h3>
    <div id="aiChatList" class="aiChatList">Loading chats...</div>
   </aside>
-  <div class="panel" style="margin:0">
+  <div class="aiMain">
    <div id="aiMessages"><p class="muted">Start a new chat or select a thread.</p></div>
-   <div class="row" style="margin-top:10px">
-    <input id="aiInput" placeholder="Ask NOOBIE AI..." onkeydown="if(event.key==='Enter')sendAIMessage()">
-    <button id="aiSendButton" onclick="sendAIMessage()">Send</button>
+   <div class="composerBar">
+    <div class="row">
+     <input id="aiInput" placeholder="Ask NOOBIE AI..." onkeydown="if(event.key==='Enter')sendAIMessage()">
+     <button id="aiSendButton" onclick="sendAIMessage()">Send</button>
+    </div>
+    <p id="aiNotice" class="small" style="margin-top:8px">Conversations are stored under your account.</p>
    </div>
-   <p id="aiNotice" class="small" style="margin-top:8px">Conversations are stored under your account.</p>
   </div>
  </div>
 </section>
@@ -996,7 +1102,7 @@ window.deleteChatMessage=async(messageId)=>{
 function listenToMessages(){
  onValue(ref(db,"messages"),snapshot=>{
   const box=document.getElementById("messages");
-  const wasNearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80;
+  const wasNearBottom=(window.innerHeight+window.scrollY)>=(document.body.scrollHeight-140);
   box.innerHTML="";
 
   const messages=snapshot.val()||{};
@@ -1057,7 +1163,7 @@ function listenToMessages(){
   if(!entries.length){
    box.innerHTML="<p class='muted'>No messages yet.</p>";
   }else if(wasNearBottom){
-   box.scrollTop=box.scrollHeight;
+   window.scrollTo({top:document.body.scrollHeight,behavior:"auto"});
   }
  });
 }
@@ -1141,7 +1247,6 @@ window.openAIChat=async(id)=>{
   Object.values(messages).forEach(m=>addAIBubble(m.role,m.text));
   if(!Object.keys(messages).length)box.innerHTML="<p class='muted'>Send a message to begin.</p>";
   await loadAIChats();
-  box.scrollTop=box.scrollHeight;
  }catch(e){box.textContent="Could not open conversation: "+e.message;}
 };
 
@@ -1151,7 +1256,7 @@ function addAIBubble(role,text){
  const bubble=document.createElement("div");
  bubble.className="aiBubble "+(role==="user"?"aiUser":"aiAssistant");
  bubble.textContent=(role==="user"?"You: ":"NOOBIE AI: ")+text;
- box.appendChild(bubble);box.scrollTop=box.scrollHeight;
+ box.appendChild(bubble);
 }
 
 window.sendAIMessage=async()=>{
