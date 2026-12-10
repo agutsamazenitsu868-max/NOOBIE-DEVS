@@ -479,16 +479,6 @@ main{
  .gameCard{flex-direction:column}
 }
 
-/* TEAM MAP ZOOMER */
-.teamMapPreviewRow{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:12px;align-items:stretch;margin:12px 0;padding:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px}
-.teamMapPreviewViewport{min-width:0;max-height:520px;overflow:auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;display:flex;align-items:flex-start;justify-content:flex-start}
-.teamMapPreviewViewport svg{display:block;flex:none;width:100%;height:auto;transform-origin:top left}
-.teamMapZoomControls{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:220px}
-.teamMapZoomControls input{writing-mode:vertical-lr;direction:rtl;appearance:slider-vertical;width:28px;flex:1;min-height:170px;accent-color:#8b6eff;margin:0}
-.teamMapZoomControls output{font-size:12px;color:var(--muted)}
-.teamMapZoomControls button{font-size:12px;padding:7px 5px;min-height:38px}
-.teamMapPreviewToggle{margin:8px 0}
-@media(max-width:600px){.teamMapPreviewRow{grid-template-columns:minmax(0,1fr) 48px;gap:8px;padding:8px}.teamMapPreviewViewport{max-height:65vh}.teamMapZoomControls{min-height:190px}.teamMapZoomControls input{min-height:145px}}
 /* MAP MAKER */
 .mapToolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}.mapToolGroup{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.mapToolLabel{font-size:12px;color:var(--muted);font-weight:600}.mapToolbar select{width:auto;min-width:150px;margin:0}.mapToolbar button{white-space:nowrap}.mapSecondary{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}.mapEditorLayout{display:grid;grid-template-columns:minmax(520px,1fr) 180px 205px;gap:10px;align-items:start;width:100%;max-width:100%}.mapCanvasWrap{min-width:0;width:100%;border:1px solid #cbd5e1;border-radius:10px;background:#fff;overflow:auto}.mapCanvasHint{padding:9px 12px;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted)}#mapCanvas{display:block;width:100%;max-width:100%;min-width:0;height:auto;min-height:0;aspect-ratio:1/1;touch-action:none;cursor:crosshair;background:#fff}.mapRightPanel,.mapLegendPanel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;position:sticky;top:12px}.mapLabel{display:block;color:var(--muted);font-size:12px;margin-top:12px}.mapRightPanel input{margin-bottom:10px}.mapPropertyRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 12px}.mapColorPreview{display:flex;align-items:center;gap:7px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:6px 9px;font-size:12px}.mapColorPreview span{width:16px;height:16px;border-radius:4px;border:1px solid #ffffff55;background:#9ca3af}.mapWide{width:100%;margin:5px 0}.mapPalette{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:9px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;margin:8px 0}.mapSwatch{height:25px;padding:0;border:1px solid #ffffff35;border-radius:5px}.mapDivider{border:0;border-top:1px solid var(--border);margin:14px 0}.mapObject{cursor:move}.mapObject.selected{filter:drop-shadow(0 0 4px #a78bfa)}.mapResizeHandle{fill:#fff;stroke:#8b6eff;stroke-width:3;cursor:nwse-resize}.mapSelectionBox{fill:none;stroke:#a78bfa;stroke-width:2;stroke-dasharray:7 5;pointer-events:none}.mapLegendText{font:16px Arial,sans-serif;fill:#fff;pointer-events:none}.mapLegendRect{stroke:#fff;stroke-width:1.5;rx:5}.mapRightPanel .small{line-height:1.45}@media(max-width:1500px){.mapEditorLayout{grid-template-columns:minmax(520px,1fr) 180px 205px}}@media(max-width:1100px){.mapEditorLayout{grid-template-columns:minmax(0,1fr)}.mapCanvasWrap{grid-column:1}.mapRightPanel,.mapLegendPanel{position:static}}@media(max-width:900px){.mapEditorLayout{grid-template-columns:minmax(0,1fr)}.mapCanvasWrap{width:100%;min-width:0}.mapRightPanel,.mapLegendPanel{position:static;width:100%;box-sizing:border-box}.mapToolbar{align-items:stretch;flex-direction:column}.mapToolGroup{width:100%;gap:8px}.mapToolGroup button{min-height:44px;flex:1 1 auto}.mapToolbar select{width:100%;min-height:44px;flex:1 1 100%}.mapCanvasHint{font-size:11px;line-height:1.4}#mapCanvas{width:100%;min-width:0;min-height:0}}
 .mapCanvasOnlyBtn{margin:8px 0 0;min-height:44px;width:100%;background:#334155;color:#fff;border:1px solid #64748b;border-radius:8px}.mapCanvasExit{display:none;position:sticky;top:6px;z-index:5;margin:6px;padding:10px 14px;background:#111827;color:#fff;border:1px solid #64748b;border-radius:8px}.mapmaker-canvas-only .mapToolbar,.mapmaker-canvas-only .mapLegendPanel,.mapmaker-canvas-only .mapRightPanel,.mapmaker-canvas-only .pageHeader{display:none!important}.mapmaker-canvas-only .mapEditorLayout{display:block}.mapmaker-canvas-only .mapCanvasWrap{width:100%;max-height:calc(100vh - 24px);overflow:auto;border-radius:0}.mapmaker-canvas-only #mapCanvas{width:min(100%, calc(100vh - 24px));height:auto;margin:0 auto}.mapmaker-canvas-only .mapCanvasExit{display:block}
@@ -532,7 +522,7 @@ main{
 </section>
 
 <div id="app">
-
+<div id="publicAdminBanner" style="display:none;background:#3b2d12;color:#ffe6a3;padding:10px 16px;text-align:center;font-weight:600">📢 ADMIN BANNER</div>
 <div class="layout">
 
 <nav>
@@ -598,6 +588,8 @@ main{
 
 
  <button onclick="showPage('maps',this);loadSharedMaps()"><span class="navIcon">🗺️</span><span>Maps</span></button>
+ <button id="adminNavButton" style="display:none" onclick="openAdminPanel(this)"><span class="navIcon">🛡️</span><span>Control Panel</span></button>
+
  <button onclick="showPage('mapmaker',this);initMapMaker()">
   <svg class="navIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6 9 3l6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15" stroke="#8b6eff"/></svg>
   <span>Map Maker</span>
@@ -770,6 +762,25 @@ main{
 </section>
 
 
+<section id="controlpanel" class="page" style="display:none">
+ <div class="pageHeader"><h1>🛡️ Control Panel</h1><p class="muted">Admin-only moderation and workspace controls.</p></div>
+ <div id="adminLocked" class="panel">
+  <h2>Admin verification</h2><p class="muted">This page is available only to accounts with the Firebase admin custom claim. Re-enter your account password each time you open it.</p>
+  <label class="small" for="adminReauthPassword">Account password</label>
+  <input id="adminReauthPassword" type="password" autocomplete="current-password" placeholder="Re-enter your account password">
+  <button type="button" onclick="verifyAdminEntry()">Verify and open Control Panel</button>
+  <p id="adminGateStatus" class="small" aria-live="polite"></p>
+ </div>
+ <div id="adminWorkspace" style="display:none">
+  <div class="panel" style="margin-bottom:14px">
+   <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap"><div><h2>ADMIN BANNER</h2><p class="muted small">Show or hide a visible notice for all signed-in members.</p></div><label style="display:flex;align-items:center;gap:10px"><input id="adminBannerToggle" type="checkbox" style="width:22px;height:22px;margin:0" onchange="setAdminBanner(this.checked)"><strong id="adminBannerState">OFF</strong></label></div>
+   <p id="adminBannerStatus" class="small" aria-live="polite"></p>
+  </div>
+  <div class="panel" style="margin-bottom:14px"><h2>AI usage overview</h2><p class="muted small">Aggregate usage records only; private AI conversation contents are not accessible here.</p><div id="adminAIUsage">Loading usage totals...</div></div>
+  <div class="panel"><h2>Member profile moderation</h2><p class="muted small">Edit public display names, avatars and statuses. Changes are visible in the Members section.</p><div id="adminMemberEditor">Loading members...</div></div>
+ </div>
+</section>
+
 <section id="mapmaker" class="page" style="display:none">
  <div class="pageHeader"><h1>Map Maker</h1><p class="muted">Create, label and arrange map shapes on a freeform canvas.</p></div>
  <div class="mapToolbar">
@@ -798,7 +809,7 @@ import {
  getAuth,onAuthStateChanged,
  createUserWithEmailAndPassword,
  signInWithEmailAndPassword,
- signOut
+ signOut,EmailAuthProvider,reauthenticateWithCredential,getIdTokenResult
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 import {
@@ -832,6 +843,9 @@ let allAIChatsCache=[];
 let youtubeUnlocked=false;
 let typingTimeout=null;
 const AI_WORKER_URL="https://noobie-ai.agutsamazenitsu868.workers.dev";
+let adminEntryUnlocked=false;
+let adminMembersCache={};
+let adminBannerListenerStarted=false;
 
 const avatars=[
  "👨‍💻","👩‍💻","😎","🤖",
@@ -918,6 +932,85 @@ window.logout=async()=>{
  signOut(auth);
 };
 
+
+// ADMIN CONTROL PANEL — requires Firebase custom claim: { admin: true }
+async function isFirebaseAdmin(forceRefresh=false){
+ if(!auth.currentUser)return false;
+ const token=await getIdTokenResult(auth.currentUser,forceRefresh);
+ return token.claims.admin===true;
+}
+window.openAdminPanel=async(button)=>{
+ document.querySelectorAll(".page").forEach(x=>x.style.display="none");
+ document.getElementById("controlpanel").style.display="block";
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+ button.classList.add("active");
+ adminEntryUnlocked=false;
+ document.getElementById("adminWorkspace").style.display="none";
+ document.getElementById("adminLocked").style.display="block";
+ document.getElementById("adminReauthPassword").value="";
+ document.getElementById("adminGateStatus").textContent="Verify your admin account to continue.";
+};
+window.verifyAdminEntry=async()=>{
+ const status=document.getElementById("adminGateStatus");
+ const password=document.getElementById("adminReauthPassword").value;
+ status.textContent="Checking admin access...";
+ try{
+  if(!currentUser||!currentUser.email)throw new Error("Sign in again first.");
+  const admin=await isFirebaseAdmin(true);
+  if(!admin)throw new Error("This account does not have the Firebase admin permission.");
+  if(!password)throw new Error("Enter your account password each time you open the panel.");
+  const credential=EmailAuthProvider.credential(currentUser.email,password);
+  await reauthenticateWithCredential(currentUser,credential);
+  adminEntryUnlocked=true;
+  document.getElementById("adminLocked").style.display="none";
+  document.getElementById("adminWorkspace").style.display="block";
+  status.textContent="Verified.";
+  loadAdminWorkspace();
+ }catch(e){status.textContent=e.message;}
+};
+async function requireAdmin(){
+ if(!adminEntryUnlocked||!await isFirebaseAdmin())throw new Error("Admin verification expired. Reopen the Control Panel and verify again.");
+}
+window.loadAdminWorkspace=async()=>{
+ try{await requireAdmin();}catch(e){return;}
+ if(!adminBannerListenerStarted){
+  adminBannerListenerStarted=true;
+  onValue(ref(db,"adminBanner"),snap=>{
+   const v=snap.val()||{};const on=v.enabled===true;
+   const toggle=document.getElementById("adminBannerToggle");
+   if(toggle)toggle.checked=on;
+   const label=document.getElementById("adminBannerState");if(label)label.textContent=on?"ON":"OFF";
+  });
+ }
+ loadAdminMembers();loadAdminUsage();
+};
+window.setAdminBanner=async(enabled)=>{
+ try{await requireAdmin();await set(ref(db,"adminBanner"),{enabled,updatedAt:Date.now(),updatedBy:currentUser.uid});document.getElementById("adminBannerStatus").textContent=enabled?"Admin banner is ON for members.":"Admin banner is OFF.";}
+ catch(e){document.getElementById("adminBannerStatus").textContent=e.message;document.getElementById("adminBannerToggle").checked=!enabled;}
+};
+async function loadAdminMembers(){
+ const box=document.getElementById("adminMemberEditor");box.textContent="Loading members...";
+ try{await requireAdmin();const snap=await get(ref(db,"members"));adminMembersCache=snap.val()||{};box.innerHTML="";
+  Object.entries(adminMembersCache).forEach(([uid,m])=>{
+   const card=document.createElement("div");card.className="card";card.style.cssText="display:block;margin:12px 0;padding:14px;border:1px solid var(--border);border-radius:10px";
+   const title=document.createElement("h3");title.textContent=(m.avatar||"👤")+" "+(m.name||"Member");card.appendChild(title);
+   const name=document.createElement("input");name.value=m.name||"";name.maxLength=50;name.placeholder="Display name";
+   const avatar=document.createElement("select");["👨‍💻","👩‍💻","😎","🤖","👾","🐱","🐼","🦊","🐸","🚀","🎮","👑"].forEach(a=>{const o=document.createElement("option");o.value=a;o.textContent=a;if(a===(m.avatar||"👨‍💻"))o.selected=true;avatar.appendChild(o);});
+   const status=document.createElement("input");status.value=m.status||"";status.maxLength=80;status.placeholder="Public status";
+   const emoji=document.createElement("input");emoji.value=m.statusEmoji||"🟢";emoji.maxLength=8;emoji.placeholder="Status emoji";
+   const save=document.createElement("button");save.textContent="Save public profile";save.onclick=async()=>{try{await requireAdmin();await update(ref(db,"members/"+uid),{name:name.value.trim().slice(0,50)||"Member",avatar:avatar.value,status:status.value.trim().slice(0,80),statusEmoji:emoji.value.trim().slice(0,8)||"🟢"});save.textContent="Saved ✓";setTimeout(()=>save.textContent="Save public profile",1400);}catch(e){alert(e.message);}};
+   [name,avatar,status,emoji,save].forEach(el=>card.appendChild(el));box.appendChild(card);
+  });if(!box.children.length)box.textContent="No members found.";
+ }catch(e){box.textContent=e.message;}
+}
+async function loadAdminUsage(){
+ const box=document.getElementById("adminAIUsage");box.textContent="Loading usage totals...";
+ try{await requireAdmin();const snap=await get(ref(db,"aiUsage"));const data=snap.val()||{};let total=0;let users=0;
+  Object.values(data).forEach(v=>{const n=Number(v.totalTokens??v.tokens??0);if(Number.isFinite(n)&&n>=0){total+=n;users++;}});
+  box.innerHTML="";const summary=document.createElement("p");summary.innerHTML="<strong>Recorded tokens:</strong> "+total.toLocaleString()+"<br><strong>Accounts with usage records:</strong> "+users.toLocaleString();box.appendChild(summary);
+  const note=document.createElement("p");note.className="small muted";note.textContent=users?"Totals are based on /aiUsage records written by your AI backend.":"No usage records found yet. Your AI Worker must write aggregate totals to /aiUsage/<uid>/totalTokens for this report to populate.";box.appendChild(note);
+ }catch(e){box.textContent=e.message;}
+}
 
 // NAVIGATION
 
@@ -1516,43 +1609,7 @@ window.setMapSelectedColor=color=>{if(!mapSelected){alert("Select a shape or col
 window.deleteMapSelection=()=>{if(!mapSelected)return;mapSelected.remove();selectMapObject(null);saveMapLocally();};window.clearMapCanvas=()=>{if(confirm("Clear every item from this map?")){document.getElementById("mapObjects").innerHTML="";selectMapObject(null);saveMapLocally();}};
 window.saveMapLocally=()=>{try{localStorage.setItem(mapStoreKey(),document.getElementById("mapObjects").innerHTML);document.getElementById("mapStatus").textContent="Saved in this browser.";renderMapLegend();}catch(e){document.getElementById("mapStatus").textContent="Could not save in this browser.";}};
 window.publishSharedMap=async()=>{if(!currentUser){alert("Sign in first.");return;}const title=(document.getElementById("mapTitle").value||"Untitled map").trim();const content=document.getElementById("mapObjects").innerHTML;try{const node=push(ref(db,"teamMaps"));await set(node,{title,content,uid:currentUser.uid,author:myProfile?.name||currentUser.email||"Member",createdAt:Date.now(),updatedAt:Date.now()});document.getElementById("mapStatus").textContent="Published to Team Maps!";alert("Your map is now shared with the team.");}catch(e){alert("Could not publish map: "+e.message+". Check the teamMaps Firebase rule.");}};
-window.loadSharedMaps=async()=>{
- const box=document.getElementById("sharedMapsList");if(!box)return;box.textContent="Loading team maps...";
- try{
-  const snap=await get(ref(db,"teamMaps")),data=snap.val()||{},items=Object.entries(data).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));box.innerHTML="";
-  if(!items.length){box.textContent="No team maps saved yet.";return;}
-  items.forEach(([id,m])=>{
-   const card=document.createElement("article");card.className="panel";card.style.margin="12px 0";
-   const h=document.createElement("h3");h.textContent=m.title||"Untitled map";
-   const meta=document.createElement("p");meta.className="muted small";meta.textContent="By "+(m.author||"Member")+" · "+new Date(m.createdAt||Date.now()).toLocaleString();
-   const actions=document.createElement("div");actions.className="row";actions.style.flexWrap="wrap";
-   const zoomBtn=document.createElement("button");zoomBtn.className="mapSecondary teamMapPreviewToggle";zoomBtn.textContent="🔎 ZOOMER";
-   const previewRow=document.createElement("div");previewRow.className="teamMapPreviewRow";previewRow.style.display="none";
-   const viewport=document.createElement("div");viewport.className="teamMapPreviewViewport";
-   const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 1600 1600");svg.setAttribute("role","img");svg.setAttribute("aria-label",(m.title||"Saved map")+" preview");
-   const bg=document.createElementNS("http://www.w3.org/2000/svg","rect");bg.setAttribute("width","1600");bg.setAttribute("height","1600");bg.setAttribute("fill","#fff");svg.appendChild(bg);
-   const content=document.createElementNS("http://www.w3.org/2000/svg","g");
-   const parsed=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg"><g>'+String(m.content||"")+'</g></svg>',"image/svg+xml");
-   parsed.querySelectorAll("script,foreignObject,iframe,object,embed").forEach(n=>n.remove());
-   parsed.querySelectorAll("*").forEach(el=>{[...el.attributes].forEach(a=>{if(/^on/i.test(a.name)||((a.name==="href"||a.name.endsWith(":href"))&&!a.value.startsWith("#")))el.removeAttribute(a.name);});});
-   const safeGroup=parsed.querySelector("g");if(safeGroup)while(safeGroup.firstChild)content.appendChild(document.importNode(safeGroup.firstChild,true));
-   svg.appendChild(content);viewport.appendChild(svg);
-   const controls=document.createElement("div");controls.className="teamMapZoomControls";
-   const zoomLabel=document.createElement("strong");zoomLabel.textContent="ZOOM";
-   const range=document.createElement("input");range.type="range";range.min="50";range.max="250";range.step="10";range.value="100";range.setAttribute("aria-label","Map zoom level");
-   const output=document.createElement("output");output.textContent="100%";
-   const reset=document.createElement("button");reset.type="button";reset.className="mapSecondary";reset.textContent="Reset";
-   const applyZoom=()=>{const z=Number(range.value)/100;svg.style.width=(100*z)+"%";svg.style.maxWidth="none";output.textContent=range.value+"%";};
-   range.addEventListener("input",applyZoom);reset.addEventListener("click",()=>{range.value="100";applyZoom();});
-   controls.append(zoomLabel,range,output,reset);previewRow.append(viewport,controls);
-   zoomBtn.addEventListener("click",()=>{const opening=previewRow.style.display==="none";previewRow.style.display=opening?"grid":"none";zoomBtn.textContent=opening?"✕ Close ZOOMER":"🔎 ZOOMER";});
-   const load=document.createElement("button");load.textContent="Open in Map Maker";load.onclick=()=>{document.getElementById("mapObjects").innerHTML=m.content||"";document.getElementById("mapTitle").value=m.title||"";saveMapLocally();showPage("mapmaker",document.querySelector('button[onclick*="mapmaker"]'));initMapMaker();};
-   actions.append(zoomBtn,load);card.append(h,meta,actions,previewRow);
-   if(currentUser&&m.uid===currentUser.uid){const del=document.createElement("button");del.className="mapSecondary";del.style.marginTop="8px";del.textContent="Delete";del.onclick=async()=>{if(confirm("Delete this shared map?")){await remove(ref(db,"teamMaps/"+id));loadSharedMaps();}};card.appendChild(del);}
-   box.appendChild(card);
-  });
- }catch(e){box.textContent="Could not load team maps: "+e.message;}
-};
+window.loadSharedMaps=async()=>{const box=document.getElementById("sharedMapsList");if(!box)return;box.textContent="Loading team maps...";try{const snap=await get(ref(db,"teamMaps")),data=snap.val()||{},items=Object.entries(data).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));box.innerHTML="";if(!items.length){box.textContent="No team maps saved yet.";return;}items.forEach(([id,m])=>{const card=document.createElement("article");card.className="panel";card.style.margin="12px 0";const h=document.createElement("h3");h.textContent=m.title||"Untitled map";const meta=document.createElement("p");meta.className="muted small";meta.textContent="By "+(m.author||"Member")+" · "+new Date(m.createdAt||Date.now()).toLocaleString();const load=document.createElement("button");load.textContent="Open in Map Maker";load.onclick=()=>{document.getElementById("mapObjects").innerHTML=m.content||"";document.getElementById("mapTitle").value=m.title||"";saveMapLocally();showPage("mapmaker",document.querySelector('button[onclick*="mapmaker"]'));initMapMaker();};card.append(h,meta,load);if(currentUser&&m.uid===currentUser.uid){const del=document.createElement("button");del.className="mapSecondary";del.style.marginLeft="8px";del.textContent="Delete";del.onclick=async()=>{if(confirm("Delete this shared map?")){await remove(ref(db,"teamMaps/"+id));loadSharedMaps();}};card.appendChild(del);}box.appendChild(card);});}catch(e){box.textContent="Could not load team maps: "+e.message;}};
 window.exportMapPNG=()=>{const svg=document.getElementById("mapCanvas").cloneNode(true);svg.querySelector("#mapSelectionOverlay")?.remove();svg.setAttribute("xmlns",mapSvgNS);const blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml;charset=utf-8"}),url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=2400;c.height=2400;c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="noobie-map.png";a.click();URL.revokeObjectURL(a.href);});};img.src=url;};
 
 // GAMES
@@ -1721,9 +1778,16 @@ onAuthStateChanged(auth,async user=>{
  document.getElementById("app").style.display=
  user?"block":"none";
 
- if(!user)return;
+ if(!user){adminEntryUnlocked=false;document.getElementById("adminNavButton").style.display="none";return;}
 
  try{
+  onValue(ref(db,"adminBanner"),snap=>{
+   const active=(snap.val()||{}).enabled===true;
+   const banner=document.getElementById("publicAdminBanner");
+   if(banner)banner.style.display=active?"block":"none";
+  });
+  const adminClaim=await isFirebaseAdmin(true);
+  document.getElementById("adminNavButton").style.display=adminClaim?"flex":"none";
   const memberRef=ref(db,"members/"+user.uid);
 
   onValue(memberRef,snapshot=>{
